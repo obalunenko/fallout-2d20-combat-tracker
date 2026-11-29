@@ -568,6 +568,23 @@ ON CONFLICT(id) DO UPDATE SET
   access_secret = excluded.access_secret,
   updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now');
 
+-- name: GetUpdateSettings :one
+SELECT auto_check
+FROM update_settings
+WHERE id = 1;
+
+-- name: UpsertUpdateSettings :exec
+INSERT INTO update_settings (id, auto_check, created_at, updated_at)
+VALUES (
+  1,
+  sqlc.arg(auto_check),
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now'),
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+)
+ON CONFLICT(id) DO UPDATE SET
+  auto_check = excluded.auto_check,
+  updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now');
+
 -- name: InsertAssistantActivity :exec
 INSERT INTO assistant_activity (
   id, occurred_at, operation, entity_kind, entity_id, entity_label, outcome, detail, created_at, updated_at

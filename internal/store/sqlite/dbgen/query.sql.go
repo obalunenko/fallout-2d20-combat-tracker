@@ -301,6 +301,19 @@ func (q *Queries) GetMonsterTemplateIDByName(ctx context.Context, name string) (
 	return id, err
 }
 
+const getUpdateSettings = `-- name: GetUpdateSettings :one
+SELECT auto_check
+FROM update_settings
+WHERE id = 1
+`
+
+func (q *Queries) GetUpdateSettings(ctx context.Context) (int64, error) {
+	row := q.db.QueryRowContext(ctx, getUpdateSettings)
+	var auto_check int64
+	err := row.Scan(&auto_check)
+	return auto_check, err
+}
+
 const insertAssistantActivity = `-- name: InsertAssistantActivity :exec
 INSERT INTO assistant_activity (
   id, occurred_at, operation, entity_kind, entity_id, entity_label, outcome, detail, created_at, updated_at
@@ -2074,5 +2087,23 @@ func (q *Queries) UpsertStatProfileResistanceGlobal(ctx context.Context, arg Ups
 		arg.Resistance,
 		arg.Immune,
 	)
+	return err
+}
+
+const upsertUpdateSettings = `-- name: UpsertUpdateSettings :exec
+INSERT INTO update_settings (id, auto_check, created_at, updated_at)
+VALUES (
+  1,
+  ?1,
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now'),
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+)
+ON CONFLICT(id) DO UPDATE SET
+  auto_check = excluded.auto_check,
+  updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+`
+
+func (q *Queries) UpsertUpdateSettings(ctx context.Context, autoCheck int64) error {
+	_, err := q.db.ExecContext(ctx, upsertUpdateSettings, autoCheck)
 	return err
 }

@@ -25,6 +25,19 @@ ifeq ($(shell go env GOOS),darwin)
 GO_EXTLDFLAGS := -extldflags=-Wl,-no_warn_duplicate_libraries
 endif
 
+# Release compatibility check (Principle VIII, release contract §7 in
+# specs/005-self-update/contracts/release-contract.md). The candidate binary
+# VERIFY_BIN checks RELEASE_JSON, one GitHub release object, and the asset
+# files in ASSETS_DIR. SELFUPDATE_OLDEST_VERSION is the tag of the oldest
+# supported self-updating release; when it is set, that release's own binary
+# runs the same check. It stays empty until the first self-updating release is
+# published, and changing it is a decision recorded in a spec.
+SELFUPDATE_OLDEST_VERSION ?=
+VERIFY_BIN ?= $(BIN_DIR)/$(APP_NAME)
+UPDATE_REPOSITORY ?= obalunenko/fallout-2d20-combat-tracker
+RELEASE_JSON ?=
+ASSETS_DIR ?=
+
 # Spec Kit pins. agent-context ships with the Specify CLI, so SPECKIT_VERSION
 # pins it too.
 SPECKIT_VERSION := 1.4.5
@@ -44,7 +57,7 @@ SPECKIT_ENV := \
 	UV_TOOL_BIN_DIR='$(abspath $(TOOLS_BIN_DIR))' \
 	SPECIFY_BIN='$(abspath $(SPECIFY_BIN))'
 
-.PHONY: help run test build fmt tidy tools-list tools-tidy tools-verify goose-install sqlc-install tbls-install schema-generate sqlc-generate db-doc-generate db-check goose-status goose-create vet lint lint-install goreleaser-install goreleaser-check goreleaser-local goreleaser-snapshot ci-check speckit-install speckit-skills-normalize speckit-update-check speckit-update-test clean
+.PHONY: help run test build fmt tidy tools-list tools-tidy tools-verify goose-install sqlc-install tbls-install schema-generate sqlc-generate db-doc-generate db-check goose-status goose-create vet lint lint-install goreleaser-install goreleaser-check goreleaser-local goreleaser-snapshot release-compat-check ci-check speckit-install speckit-skills-normalize speckit-update-check speckit-update-test clean
 
 help:
 	@echo "Targets:"
@@ -65,6 +78,7 @@ help:
 	@echo "  make goreleaser-check - Validate .goreleaser.yaml"
 	@echo "  make goreleaser-local - Build binary for current OS/ARCH via GoReleaser"
 	@echo "  make goreleaser-snapshot - Build release artifacts locally (no publish)"
+	@echo "  make release-compat-check RELEASE_JSON=<file> ASSETS_DIR=<dir> - Check a release with the candidate and the oldest supported updater"
 	@echo "  make ci-check - Run vet, lint, tests, build and Spec Kit checker tests"
 	@echo "  make goose-status                   - Goose status via go mod tool"
 	@echo "  make goose-create NAME=add_table    - Create SQL migration"
@@ -177,6 +191,42 @@ goreleaser-local: goreleaser-install
 
 goreleaser-snapshot: goreleaser-install
 	$(GORELEASER_BIN) release --snapshot --clean --skip=publish
+
+# Both updaters always run, so the log shows each verdict. The oldest updater
+# runs on this host: its asset for this host is downloaded and verified
+# against its own release's digest first.
+release-compat-check:
+	@if [ -z "$(RELEASE_JSON)" ] || [ -z "$(ASSETS_DIR)" ]; then \
+		echo "usage: make release-compat-check RELEASE_JSON=<release.json> ASSETS_DIR=<dir> [VERIFY_BIN=<binary>] [SELFUPDATE_OLDEST_VERSION=<tag>]" >&2; \
+		exit 2; \
+	fi
+	@status=0; \
+	echo "==> candidate updater $(VERIFY_BIN)"; \
+	"$(VERIFY_BIN)" selfupdate-verify --release "$(RELEASE_JSON)" --assets "$(ASSETS_DIR)" || status=1; \
+	if [ -n "$(SELFUPDATE_OLDEST_VERSION)" ]; then \
+		case "$$(uname -s)/$$(uname -m)" in \
+			Darwin/*) asset=fallout-tracker-darwin-universal ;; \
+			Linux/x86_64) asset=fallout-tracker-linux-amd64 ;; \
+			MINGW*/x86_64|MSYS*/x86_64) asset=fallout-tracker-windows-amd64.exe ;; \
+			*) echo "release-compat-check: no release asset for $$(uname -s)/$$(uname -m)" >&2; exit 1 ;; \
+		esac; \
+		if command -v sha256sum >/dev/null 2>&1; then sha256="sha256sum"; else sha256="shasum -a 256"; fi; \
+		tmp_dir=$$(mktemp -d) || exit 1; \
+		trap 'rm -rf "$$tmp_dir"' EXIT; \
+		echo "==> oldest supported updater $(SELFUPDATE_OLDEST_VERSION): $$asset from $(UPDATE_REPOSITORY)"; \
+		gh release download "$(SELFUPDATE_OLDEST_VERSION)" --repo "$(UPDATE_REPOSITORY)" --pattern "$$asset" --dir "$$tmp_dir" || exit 1; \
+		want=$$(gh api "repos/$(UPDATE_REPOSITORY)/releases/tags/$(SELFUPDATE_OLDEST_VERSION)" --jq ".assets[] | select(.name == \"$$asset\") | .digest") || exit 1; \
+		got="sha256:$$($$sha256 "$$tmp_dir/$$asset" | cut -d ' ' -f 1)"; \
+		if [ "$$got" != "$$want" ]; then \
+			echo "release-compat-check: $$asset of $(SELFUPDATE_OLDEST_VERSION) has digest $$got, its release lists $$want" >&2; \
+			exit 1; \
+		fi; \
+		chmod +x "$$tmp_dir/$$asset"; \
+		"$$tmp_dir/$$asset" selfupdate-verify --release "$(RELEASE_JSON)" --assets "$(ASSETS_DIR)" || status=1; \
+	else \
+		echo "==> SELFUPDATE_OLDEST_VERSION is empty: only the candidate's own rules were checked (FR-034)"; \
+	fi; \
+	exit $$status
 
 ci-check: vet lint test build speckit-update-test
 

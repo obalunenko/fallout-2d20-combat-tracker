@@ -30,6 +30,7 @@ Fallout 2d20 Combat Tracker SQLite schema.
 | [player_character_special_attributes](player_character_special_attributes.md)         | 5       |         | table |
 | [assistant_connection_settings](assistant_connection_settings.md)                     | 6       |         | table |
 | [assistant_activity](assistant_activity.md)                                           | 10      |         | table |
+| [update_settings](update_settings.md)                                                 | 4       |         | table |
 
 ---
 

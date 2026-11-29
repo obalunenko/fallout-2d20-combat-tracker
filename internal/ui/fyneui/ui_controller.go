@@ -25,6 +25,23 @@ type uiController struct {
 	assistantPanel *assistantPanel
 	// encounterListReload reloads the open encounter list; nil when closed.
 	encounterListReload func()
+
+	// updates is the self-update port; nil shows updates as unavailable.
+	updates   appsvc.Updater
+	updateBtn *widget.Button
+	// updatePanel is the open Updates dialog; nil when closed.
+	updatePanel *updatePanel
+	// offeredAttemptID is the attempt whose offer has opened by itself.
+	offeredAttemptID string
+	// restartPromptedAttemptID is the attempt whose restart prompt has
+	// opened by itself.
+	restartPromptedAttemptID string
+	// failureNoticeAttemptID is the attempt whose failure notice has opened.
+	failureNoticeAttemptID string
+	// windowStarted is set once the main window has started.
+	windowStarted bool
+	// outcomeNoticeShown is set once the failed previous update is reported.
+	outcomeNoticeShown bool
 }
 
 func newUIController(ctx context.Context, window fyne.Window, svc *appsvc.Service, state *uiState) *uiController {
@@ -60,6 +77,7 @@ func (c *uiController) mainScreenActions() mainScreenActions {
 		showCreateCampaign:  c.showCreateCampaignDialog,
 		showEncounterList:   c.showEncounterListDialog,
 		showCreateEncounter: c.showCreateEncounterDialog,
+		showUpdates:         c.showUpdatesDialog,
 	}
 	if c.assistant != nil {
 		actions.showAssistant = c.showAssistantDialog

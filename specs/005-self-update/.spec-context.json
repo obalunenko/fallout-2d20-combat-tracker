@@ -1,0 +1,1994 @@
+{
+  "workflow": "companion",
+  "specName": "Application Self-Update",
+  "branch": "005-self-update",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-11-27T23:39:42.243Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-11-27T23:46:57.251Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-11-27T23:55:20.060Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-11-28T00:04:04.449Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-11-28T05:55:23.941Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-11-28T06:02:39.451Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-11-28T19:45:33.678Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:47:04.417Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:47:04.418Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:47:53.648Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:47:53.648Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:50:37.446Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:50:37.447Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:50:37.447Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T008",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:50:37.447Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T009",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:50:37.447Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T010",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:50:37.447Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:50:37.447Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T012",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:50:37.447Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T013",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:51:51.830Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T014",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:51:51.831Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T015",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:51:51.831Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T016",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:51:51.831Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T017",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T19:53:58.294Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T018",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:09:13.833Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T022",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:09:13.902Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T019",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:09:13.964Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T023",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:09:14.024Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T020",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:10:39.215Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T024",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:10:39.277Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T021",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:20:22.953Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T025",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:20:23.019Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T026",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:20:23.089Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T027",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:20:23.154Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T028",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:30:08.149Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T035",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:30:08.208Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T034",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:34:10.010Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T040",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:34:10.074Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T041",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:34:10.145Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T029",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:46:21.357Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T030",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:46:21.418Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T031",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:46:21.483Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T032",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:46:21.552Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T033",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:46:21.618Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T036",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:46:21.674Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T037",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:46:21.732Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T038",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:46:21.789Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T039",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:46:21.848Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T042",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:50:36.379Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T043",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T20:50:36.379Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T044",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:03:08.055Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T049",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:03:08.110Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T048",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:03:27.279Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T052",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:03:27.334Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T046",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:04:26.315Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T051",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:04:26.370Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T045",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:05:30.029Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T050",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:05:30.086Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T047",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:06:24.109Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T053",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:06:24.164Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T055",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:07:36.796Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T056",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:07:36.855Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T057",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:07:36.915Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T058",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:07:36.976Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T059",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:07:37.036Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T060",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:07:37.095Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T061",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:07:37.156Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T054",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:12:08.641Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T062",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:44:24.117Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T063",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:44:24.117Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T064",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:44:24.118Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T065",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:44:24.118Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T066",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:44:24.118Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T067",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-28T21:44:24.118Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-29T14:39:25.902Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-11-29T14:58:08.727Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-11-29T15:10:47.692Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T070",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-29T15:13:51.151Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T071",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-29T15:13:51.151Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T072",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-29T15:13:51.152Z"
+    }
+  ],
+  "telemetryInstanceId": "f76c0cab-7250-4209-9600-6ed9dea1fe5b",
+  "currentTask": null,
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "Resolved TODO(RELEASE_COMPAT_CHECK) as make release-compat-check, dropped Sync Impact Report, added internal/selfupdate package doc",
+      "files": [
+        ".specify/memory/constitution.md",
+        "internal/selfupdate/doc.go"
+      ],
+      "wave": "T001-T002"
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Resolved TODO(RELEASE_COMPAT_CHECK) as make release-compat-check, dropped Sync Impact Report, added internal/selfupdate package doc",
+      "files": [
+        ".specify/memory/constitution.md",
+        "internal/selfupdate/doc.go"
+      ],
+      "wave": "T001-T002"
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Added ErrUpdateBusy/ErrUpdateStaleDecision and the update DTOs, ports, and classification sentinels",
+      "files": [
+        "internal/app/errors.go",
+        "internal/app/errors_test.go",
+        "internal/app/update_ports.go"
+      ],
+      "wave": "T003-T004"
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Added ErrUpdateBusy/ErrUpdateStaleDecision and the update DTOs, ports, and classification sentinels",
+      "files": [
+        "internal/app/errors.go",
+        "internal/app/errors_test.go",
+        "internal/app/update_ports.go"
+      ],
+      "wave": "T003-T004"
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Update settings persistence: domain value, repo contract, migration 00045, sqlc queries, repository with tests, 00045 migration test, db docs",
+      "files": [
+        "internal/domain/update_settings.go",
+        "internal/domain/update_settings_test.go",
+        "internal/app/repository_contracts.go",
+        "internal/app/service_test.go",
+        "internal/ui/fyneui/main_view_refresher_test.go",
+        "internal/store/sqlite/migrations/00045_add_update_settings.sql",
+        "internal/store/sqlite/sqlc/query.sql",
+        "internal/store/sqlite/sqlc/schema.sql",
+        "internal/store/sqlite/dbgen",
+        "internal/store/sqlite/update_settings_repository.go",
+        "internal/store/sqlite/update_settings_repository_test.go",
+        "internal/store/sqlite/migration_test.go",
+        "docs/db",
+        "docs/db-normalization.md"
+      ],
+      "wave": "T005-T012"
+    },
+    "T006": {
+      "status": "DONE",
+      "did": "Update settings persistence: domain value, repo contract, migration 00045, sqlc queries, repository with tests, 00045 migration test, db docs",
+      "files": [
+        "internal/domain/update_settings.go",
+        "internal/domain/update_settings_test.go",
+        "internal/app/repository_contracts.go",
+        "internal/app/service_test.go",
+        "internal/ui/fyneui/main_view_refresher_test.go",
+        "internal/store/sqlite/migrations/00045_add_update_settings.sql",
+        "internal/store/sqlite/sqlc/query.sql",
+        "internal/store/sqlite/sqlc/schema.sql",
+        "internal/store/sqlite/dbgen",
+        "internal/store/sqlite/update_settings_repository.go",
+        "internal/store/sqlite/update_settings_repository_test.go",
+        "internal/store/sqlite/migration_test.go",
+        "docs/db",
+        "docs/db-normalization.md"
+      ],
+      "wave": "T005-T012"
+    },
+    "T007": {
+      "status": "DONE",
+      "did": "Update settings persistence: domain value, repo contract, migration 00045, sqlc queries, repository with tests, 00045 migration test, db docs",
+      "files": [
+        "internal/domain/update_settings.go",
+        "internal/domain/update_settings_test.go",
+        "internal/app/repository_contracts.go",
+        "internal/app/service_test.go",
+        "internal/ui/fyneui/main_view_refresher_test.go",
+        "internal/store/sqlite/migrations/00045_add_update_settings.sql",
+        "internal/store/sqlite/sqlc/query.sql",
+        "internal/store/sqlite/sqlc/schema.sql",
+        "internal/store/sqlite/dbgen",
+        "internal/store/sqlite/update_settings_repository.go",
+        "internal/store/sqlite/update_settings_repository_test.go",
+        "internal/store/sqlite/migration_test.go",
+        "docs/db",
+        "docs/db-normalization.md"
+      ],
+      "wave": "T005-T012"
+    },
+    "T008": {
+      "status": "DONE",
+      "did": "Update settings persistence: domain value, repo contract, migration 00045, sqlc queries, repository with tests, 00045 migration test, db docs",
+      "files": [
+        "internal/domain/update_settings.go",
+        "internal/domain/update_settings_test.go",
+        "internal/app/repository_contracts.go",
+        "internal/app/service_test.go",
+        "internal/ui/fyneui/main_view_refresher_test.go",
+        "internal/store/sqlite/migrations/00045_add_update_settings.sql",
+        "internal/store/sqlite/sqlc/query.sql",
+        "internal/store/sqlite/sqlc/schema.sql",
+        "internal/store/sqlite/dbgen",
+        "internal/store/sqlite/update_settings_repository.go",
+        "internal/store/sqlite/update_settings_repository_test.go",
+        "internal/store/sqlite/migration_test.go",
+        "docs/db",
+        "docs/db-normalization.md"
+      ],
+      "wave": "T005-T012"
+    },
+    "T009": {
+      "status": "DONE",
+      "did": "Update settings persistence: domain value, repo contract, migration 00045, sqlc queries, repository with tests, 00045 migration test, db docs",
+      "files": [
+        "internal/domain/update_settings.go",
+        "internal/domain/update_settings_test.go",
+        "internal/app/repository_contracts.go",
+        "internal/app/service_test.go",
+        "internal/ui/fyneui/main_view_refresher_test.go",
+        "internal/store/sqlite/migrations/00045_add_update_settings.sql",
+        "internal/store/sqlite/sqlc/query.sql",
+        "internal/store/sqlite/sqlc/schema.sql",
+        "internal/store/sqlite/dbgen",
+        "internal/store/sqlite/update_settings_repository.go",
+        "internal/store/sqlite/update_settings_repository_test.go",
+        "internal/store/sqlite/migration_test.go",
+        "docs/db",
+        "docs/db-normalization.md"
+      ],
+      "wave": "T005-T012"
+    },
+    "T010": {
+      "status": "DONE",
+      "did": "Update settings persistence: domain value, repo contract, migration 00045, sqlc queries, repository with tests, 00045 migration test, db docs",
+      "files": [
+        "internal/domain/update_settings.go",
+        "internal/domain/update_settings_test.go",
+        "internal/app/repository_contracts.go",
+        "internal/app/service_test.go",
+        "internal/ui/fyneui/main_view_refresher_test.go",
+        "internal/store/sqlite/migrations/00045_add_update_settings.sql",
+        "internal/store/sqlite/sqlc/query.sql",
+        "internal/store/sqlite/sqlc/schema.sql",
+        "internal/store/sqlite/dbgen",
+        "internal/store/sqlite/update_settings_repository.go",
+        "internal/store/sqlite/update_settings_repository_test.go",
+        "internal/store/sqlite/migration_test.go",
+        "docs/db",
+        "docs/db-normalization.md"
+      ],
+      "wave": "T005-T012"
+    },
+    "T011": {
+      "status": "DONE",
+      "did": "Update settings persistence: domain value, repo contract, migration 00045, sqlc queries, repository with tests, 00045 migration test, db docs",
+      "files": [
+        "internal/domain/update_settings.go",
+        "internal/domain/update_settings_test.go",
+        "internal/app/repository_contracts.go",
+        "internal/app/service_test.go",
+        "internal/ui/fyneui/main_view_refresher_test.go",
+        "internal/store/sqlite/migrations/00045_add_update_settings.sql",
+        "internal/store/sqlite/sqlc/query.sql",
+        "internal/store/sqlite/sqlc/schema.sql",
+        "internal/store/sqlite/dbgen",
+        "internal/store/sqlite/update_settings_repository.go",
+        "internal/store/sqlite/update_settings_repository_test.go",
+        "internal/store/sqlite/migration_test.go",
+        "docs/db",
+        "docs/db-normalization.md"
+      ],
+      "wave": "T005-T012"
+    },
+    "T012": {
+      "status": "DONE",
+      "did": "Update settings persistence: domain value, repo contract, migration 00045, sqlc queries, repository with tests, 00045 migration test, db docs",
+      "files": [
+        "internal/domain/update_settings.go",
+        "internal/domain/update_settings_test.go",
+        "internal/app/repository_contracts.go",
+        "internal/app/service_test.go",
+        "internal/ui/fyneui/main_view_refresher_test.go",
+        "internal/store/sqlite/migrations/00045_add_update_settings.sql",
+        "internal/store/sqlite/sqlc/query.sql",
+        "internal/store/sqlite/sqlc/schema.sql",
+        "internal/store/sqlite/dbgen",
+        "internal/store/sqlite/update_settings_repository.go",
+        "internal/store/sqlite/update_settings_repository_test.go",
+        "internal/store/sqlite/migration_test.go",
+        "docs/db",
+        "docs/db-normalization.md"
+      ],
+      "wave": "T005-T012"
+    },
+    "T013": {
+      "status": "DONE",
+      "did": "Build identity: NormalizeVersion/NewInstalledBuild/Channel/AssetName with x/mod semver, build_info.go, goreleaser ldflags, official env for tag builds",
+      "files": [
+        "internal/app/update_policy.go",
+        "internal/app/update_policy_test.go",
+        "go.mod",
+        "go.sum",
+        "cmd/fallout-tracker/build_info.go",
+        "cmd/fallout-tracker/build_info_test.go",
+        ".goreleaser.yaml",
+        ".goreleaser.darwin.yaml",
+        ".github/workflows/release.yml"
+      ],
+      "wave": "T013-T016"
+    },
+    "T014": {
+      "status": "DONE",
+      "did": "Build identity: NormalizeVersion/NewInstalledBuild/Channel/AssetName with x/mod semver, build_info.go, goreleaser ldflags, official env for tag builds",
+      "files": [
+        "internal/app/update_policy.go",
+        "internal/app/update_policy_test.go",
+        "go.mod",
+        "go.sum",
+        "cmd/fallout-tracker/build_info.go",
+        "cmd/fallout-tracker/build_info_test.go",
+        ".goreleaser.yaml",
+        ".goreleaser.darwin.yaml",
+        ".github/workflows/release.yml"
+      ],
+      "wave": "T013-T016"
+    },
+    "T015": {
+      "status": "DONE",
+      "did": "Build identity: NormalizeVersion/NewInstalledBuild/Channel/AssetName with x/mod semver, build_info.go, goreleaser ldflags, official env for tag builds",
+      "files": [
+        "internal/app/update_policy.go",
+        "internal/app/update_policy_test.go",
+        "go.mod",
+        "go.sum",
+        "cmd/fallout-tracker/build_info.go",
+        "cmd/fallout-tracker/build_info_test.go",
+        ".goreleaser.yaml",
+        ".goreleaser.darwin.yaml",
+        ".github/workflows/release.yml"
+      ],
+      "wave": "T013-T016"
+    },
+    "T016": {
+      "status": "DONE",
+      "did": "Build identity: NormalizeVersion/NewInstalledBuild/Channel/AssetName with x/mod semver, build_info.go, goreleaser ldflags, official env for tag builds",
+      "files": [
+        "internal/app/update_policy.go",
+        "internal/app/update_policy_test.go",
+        "go.mod",
+        "go.sum",
+        "cmd/fallout-tracker/build_info.go",
+        "cmd/fallout-tracker/build_info_test.go",
+        ".goreleaser.yaml",
+        ".goreleaser.darwin.yaml",
+        ".github/workflows/release.yml"
+      ],
+      "wave": "T013-T016"
+    },
+    "T017": {
+      "status": "DONE",
+      "did": "UpdateService core: config, revisioned snapshot, ordered listeners, initial unavailable states, Load, decision guard, failStatus, attempt IDs",
+      "files": [
+        "internal/app/update_service.go",
+        "internal/app/update_service_test.go"
+      ]
+    },
+    "T018": {
+      "status": "DONE",
+      "did": "Policy table tests for IsNewer, ChannelAllows, ValidateInventory, AssetFor, SelectCandidate, BuildChangelog (order, pages, duplicates, drafts, channels, no downgrade, asset defects, caps)",
+      "files": [
+        "internal/app/update_policy_test.go"
+      ]
+    },
+    "T022": {
+      "status": "DONE",
+      "did": "Implemented contract v1 policy: canonical-version IsNewer, ChannelAllows, ValidateInventory (all violations joined), AssetFor, SelectCandidate with skipped diagnostics, bounded BuildChangelog",
+      "files": [
+        "internal/app/update_policy.go"
+      ]
+    },
+    "T019": {
+      "status": "DONE",
+      "did": "Discovery tests with fake ReleaseSource under -race: once-per-launch auto check, no request when off/unofficial, CheckNow results, busy, 15 s deadline, Defer, stale IDs, SetAutoCheck",
+      "files": [
+        "internal/app/update_service_test.go"
+      ]
+    },
+    "T023": {
+      "status": "DONE",
+      "did": "Implemented StartAutomaticCheck (sync.Once, gated), CheckNow (new attempt, 15 s deadline, up-to-date/available/failed), Defer, SetAutoCheck; skipped releases logged",
+      "files": [
+        "internal/app/update_service.go"
+      ]
+    },
+    "T020": {
+      "status": "DONE",
+      "did": "httptest tests for GitHubSource: request shape and no token, 3-page Link pagination, 10-page cap, foreign next host refused, field mapping, 4 MiB page cap, failures",
+      "files": [
+        "internal/selfupdate/github_source_test.go"
+      ]
+    },
+    "T024": {
+      "status": "DONE",
+      "did": "Implemented stdlib GitHubSource: fixed api.github.com base (test-only field), UA/Accept headers, Link pagination with 10-page and 4 MiB caps, default proxy-aware client with 10 s dial/TLS timeouts",
+      "files": [
+        "internal/selfupdate/github_source.go"
+      ]
+    },
+    "T021": {
+      "status": "DONE",
+      "did": "Fyne tests with fake appsvc.Updater: header label/role table, unavailable dialog, Check enablement and in-flight disable, checkbox save/revert, offer once per attempt, content as plain read-only Entry, Later/Escape defer, no controller.refresh",
+      "files": [
+        "internal/ui/fyneui/update_dialog_test.go"
+      ]
+    },
+    "T025": {
+      "status": "DONE",
+      "did": "Added UPDATE header button before ASSISTANT (subtle role) and updateButtonLabel returning label and attention role per desktop-ui §1",
+      "files": [
+        "internal/ui/fyneui/main_screen.go",
+        "internal/ui/fyneui/layout.go",
+        "internal/ui/fyneui/ui_controller.go"
+      ]
+    },
+    "T026": {
+      "status": "DONE",
+      "did": "Created Updates dialog (version, status, Check, auto-check box, Show update) and offer dialog (Installed/Available, plain-text changelog Entry, Update now/Later, Escape=Later)",
+      "files": [
+        "internal/ui/fyneui/update_dialog.go"
+      ]
+    },
+    "T027": {
+      "status": "DONE",
+      "did": "Added Options.Updates; subscribe via OnStatusChange redrawing only header and open dialog through fyne.Do; StartAutomaticCheck from Lifecycle SetOnStarted; nil renders unavailable",
+      "files": [
+        "internal/ui/fyneui/app.go"
+      ]
+    },
+    "T028": {
+      "status": "DONE",
+      "did": "Added apply-flow tests (Accept states, progress throttle, busy/stale guards, restart, PendingApply, DiscardPending cancel/discard, CompleteTrial) with fakeStager, stageGate, fakeClock; Updater assertion",
+      "files": [
+        "internal/app/update_service_test.go"
+      ]
+    },
+    "T035": {
+      "status": "DONE",
+      "did": "Implemented Accept (background attempt under bgCtx, throttled progress, verify/download/prepare steps), PostponeRestart, RequestRestart, PendingApply, DiscardPending, CompleteTrial",
+      "files": [
+        "internal/app/update_service.go"
+      ]
+    },
+    "T034": {
+      "status": "DONE",
+      "did": "Added restart-dialog tests (auto-open once with FR-018 warning, Later/Escape postpone, Restart now requests restart, Updates dialog Restart now button, LastOutcome success line incl. live update) and startedHook ordering test",
+      "files": [
+        "internal/ui/fyneui/update_dialog_test.go"
+      ]
+    },
+    "T040": {
+      "status": "DONE",
+      "did": "Added restart dialog (shared Later/action decision helper with the offer), auto-open once per attempt, Restart now… button in the Updates dialog, and the 'Updated from vA to vB' status line",
+      "files": [
+        "internal/ui/fyneui/update_dialog.go",
+        "internal/ui/fyneui/ui_controller.go"
+      ]
+    },
+    "T041": {
+      "status": "DONE",
+      "did": "Added Options.OnStarted; SetOnStarted now uses startedHook, which runs OnStarted then Updates.StartAutomaticCheck exactly once",
+      "files": [
+        "internal/ui/fyneui/app.go"
+      ]
+    },
+    "T029": {
+      "status": "DONE",
+      "did": "Stager tests: TLS httptest server, host-check seam, success (0755, .download removed, single request, progress), verify/download failures, idle timeout, cancel, Discard, real host-check table",
+      "files": [
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/stager_test.go"
+      ]
+    },
+    "T030": {
+      "status": "DONE",
+      "did": "Journal write-side tests: atomic temp+rename per state, full schema-1 round trip, key set has no data/secret fields, transient open/rename retries, 1 s give-up (shortened), unknown schema set aside",
+      "files": [
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/journal_test.go"
+      ]
+    },
+    "T031": {
+      "status": "DONE",
+      "did": "Trial tests: TrialFromEnv reads and unsets both vars, MarkHealthy only on matching attempt/version/applying, Finish waits for applied, deletes .old and clears record, consumed when .old stays (real Windows lock, injected on Unix), no outcome without applied",
+      "files": [
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/trial_test.go"
+      ]
+    },
+    "T032": {
+      "status": "DONE",
+      "did": "Apply tests with real fixture processes and renames: success, child finish, late health mark, rollback on exit/timeout, running exe, leftover .old, process on new file, start failure, swap failures steps 1-4, recovery failures, applied write failure; TestMain builds healthy/crash/sleeper fixtures",
+      "files": [
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/apply_test.go",
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/main_test.go",
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/testdata/fixture/healthy/main.go",
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/testdata/fixture/crash/main.go",
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/testdata/fixture/sleeper/main.go"
+      ]
+    },
+    "T033": {
+      "status": "DONE",
+      "did": "Golden test pinning protocol v1 trial variables, record location, .stale- prefix, state/failedStep/nextStep values, schema-1 JSON field names; failures cite Principle VIII",
+      "files": [
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/protocol_test.go"
+      ]
+    },
+    "T036": {
+      "status": "DONE",
+      "did": "Stager: NewStager, CheckInstallable (plain-file data check, probe; wraps ErrDataNotBackupable/ErrInstallNotWritable), Stage (github.com-only asset host, https redirects to github.com/*.githubusercontent.com, 30 s idle deadline, streamed SHA-256, exact size, 0755, fsync, rename to .new; ErrAssetUnverified only for size/digest), Discard",
+      "files": [
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/stager.go"
+      ]
+    },
+    "T037": {
+      "status": "DONE",
+      "did": "Journal: NewJournal, DefaultJournalPath, Record schema 1, Read (found flag, unknown schema renamed to .unknown), atomic Write stamping schema and time, 50 ms/1 s retries of open and rename",
+      "files": [
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/journal.go"
+      ]
+    },
+    "T038": {
+      "status": "DONE",
+      "did": "Trial child side: TrialFromEnv, AttemptID, MarkHealthy(running), Finish(ctx) waiting up to 10 s for applied, deleting .old with one retry after 5 s, clearing or consuming the record",
+      "files": [
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/trial.go"
+      ]
+    },
+    "T039": {
+      "status": "DONE",
+      "did": "ApplyAndRelaunch with ApplyOptions: parent steps 1-7 and rollback with record writes, data copy and restore with sibling cleanup, stale renames, final re-read, detached child start per OS",
+      "files": [
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/apply.go",
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/apply_unix.go",
+        "/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/internal/selfupdate/apply_windows.go"
+      ]
+    },
+    "T042": {
+      "status": "DONE",
+      "did": "main split into run() returning the approved update; db and assistant close before ApplyAndRelaunch; service, stager, source, trial health mark and Finish wired; normal quit discards; Journal wiring deferred to T054 (TakeOutcome)",
+      "files": [
+        "cmd/fallout-tracker/main.go"
+      ],
+      "wave": "T042-T043"
+    },
+    "T043": {
+      "status": "DONE",
+      "did": "main split into run() returning the approved update; db and assistant close before ApplyAndRelaunch; service, stager, source, trial health mark and Finish wired; normal quit discards; Journal wiring deferred to T054 (TakeOutcome)",
+      "files": [
+        "cmd/fallout-tracker/main.go"
+      ],
+      "wave": "T042-T043"
+    },
+    "T044": {
+      "status": "DONE",
+      "did": "Error-classification tests for GitHubSource: refused, timeout, 403 rate limit, 429, 5xx, malformed JSON wrap app sentinels",
+      "files": [
+        "internal/selfupdate/github_source_test.go"
+      ]
+    },
+    "T049": {
+      "status": "DONE",
+      "did": "GitHubSource maps 429 and 403 with exhausted limit or Retry-After to ErrReleaseRateLimited; stager classification already wrapped",
+      "files": [
+        "internal/selfupdate/github_source.go"
+      ]
+    },
+    "T048": {
+      "status": "DONE",
+      "did": "Stager tests: CleanupStale removes .download/.new/.stale-*, keeps exe/.old/db, reports an undeletable file; probe failure and read-only folder wrap ErrInstallNotWritable and leave no file",
+      "files": [
+        "internal/selfupdate/stager_test.go"
+      ]
+    },
+    "T052": {
+      "status": "DONE",
+      "did": "Stager.CleanupStale removes <exe>.download, <exe>.new and every <exe>.stale-* it can, returns a joined error naming the rest",
+      "files": [
+        "internal/selfupdate/stager.go"
+      ]
+    },
+    "T046": {
+      "status": "DONE",
+      "did": "TakeOutcome tests cover every §5 row, the trial's own record, a locked .old retried via consumed, unknown schema, unreadable record, and an unconsumable notice",
+      "files": [
+        "internal/selfupdate/journal_test.go"
+      ]
+    },
+    "T051": {
+      "status": "DONE",
+      "did": "Journal.TakeOutcome implements apply protocol §5, skips the trial's own record, removes .new/.old only when allowed, never touches exe/db/db.pre-update",
+      "files": [
+        "internal/selfupdate/journal.go"
+      ]
+    },
+    "T045": {
+      "status": "DONE",
+      "did": "UpdateService failure-path tests: step+sentinel table texts, planted secret absent from status and Logf, retry after failed download, Load takes the journal outcome with the trial ID, journal errors only logged",
+      "files": [
+        "internal/app/update_service_test.go"
+      ]
+    },
+    "T050": {
+      "status": "DONE",
+      "did": "Failure table maps step+sentinel to fixed text and a next-step code; UpdateOutcome.FailureText; logs name sentinel classes only; Load calls Journal.TakeOutcome for official builds",
+      "files": [
+        "internal/app/update_service.go",
+        "internal/app/update_ports.go"
+      ]
+    },
+    "T047": {
+      "status": "DONE",
+      "did": "UI failure-notice tests: background check failure opens no dialog, failure after Accept shows Update failed once per attempt, failed LastOutcome shown once after the window starts and names docs/self-update.md for recovery",
+      "files": [
+        "internal/ui/fyneui/update_dialog_test.go"
+      ]
+    },
+    "T053": {
+      "status": "DONE",
+      "did": "Update failed notices: after-Accept failures once per attempt, failed previous update once after the main window starts via startedHook; status line shows the failure notice text",
+      "files": [
+        "internal/ui/fyneui/update_dialog.go",
+        "internal/ui/fyneui/app.go",
+        "internal/ui/fyneui/ui_controller.go"
+      ]
+    },
+    "T055": {
+      "status": "DONE",
+      "did": "Verify tests: accepted (3 ok lines, extra asset ignored, prerelease and v-less tags) and rejected cases (missing, duplicate, malformed digest, state, content mismatch, missing file, URL, draft, bad tag, all violations listed), unreadable input",
+      "files": [
+        "internal/selfupdate/verify_test.go",
+        "internal/selfupdate/testdata/release-v1.json"
+      ]
+    },
+    "T056": {
+      "status": "DONE",
+      "did": "runVerify tests: exit 0 valid, 1 violation or unreadable release, 2 missing/unknown flags or extra args; asserts no database file is created",
+      "files": [
+        "cmd/fallout-tracker/verify_cmd_test.go"
+      ]
+    },
+    "T057": {
+      "status": "DONE",
+      "did": "Verify parses one release object, applies draft/NormalizeVersion/ValidateInventory/AssetFor per contract target, recomputes SHA-256 of each asset file, prints ok lines or FAIL per violation",
+      "files": [
+        "internal/selfupdate/verify.go"
+      ]
+    },
+    "T058": {
+      "status": "DONE",
+      "did": "Hidden selfupdate-verify subcommand dispatched in main before run(), flag.NewFlagSet runVerify with exit codes 0/1/2",
+      "files": [
+        "cmd/fallout-tracker/main.go",
+        "cmd/fallout-tracker/verify_cmd.go"
+      ]
+    },
+    "T059": {
+      "status": "DONE",
+      "did": "Makefile release-compat-check: runs VERIFY_BIN selfupdate-verify, and when SELFUPDATE_OLDEST_VERSION is set downloads that release's host asset with gh, checks its digest, runs it; fails if either fails; listed in help",
+      "files": [
+        "Makefile"
+      ]
+    },
+    "T060": {
+      "status": "DONE",
+      "did": "Publish job: refuse published release, draft upload (overwrite_files false), fetch draft from listing, jq draft=false plus untagged URL to tag, Fyne runtime libs and chmod, make release-compat-check, gh release edit --draft=false; actionlint clean except pre-existing SC2054",
+      "files": [
+        ".github/workflows/release.yml"
+      ]
+    },
+    "T061": {
+      "status": "DONE",
+      "did": "Quickstart §2 run locally on v0.5.0: make release-compat-check exit 0 with three ok lines; corrupted linux asset copy rejected with digest mismatch (selfupdate-verify exit 1, make Error 1)",
+      "files": [
+        "scratchpad/t061-release-compat.txt"
+      ]
+    },
+    "T054": {
+      "status": "DONE",
+      "did": "cmd passes the journal so Load reports the last outcome, and runs CleanupStale before the UI; errors are logged and startup continues",
+      "files": [
+        "cmd/fallout-tracker/main.go"
+      ]
+    },
+    "T062": {
+      "status": "DONE",
+      "did": "Docs (self-update.md, README), import-boundary guard, Windows CI job, Go quality + simplification reviews with fixes, all quickstart §1 gates green",
+      "files": [
+        "docs/self-update.md",
+        "README.md",
+        "internal/selfupdate/boundary_test.go",
+        ".github/workflows/ci.yml",
+        "internal/app",
+        "internal/selfupdate",
+        "internal/ui/fyneui",
+        "cmd/fallout-tracker"
+      ],
+      "wave": "T062-T067"
+    },
+    "T063": {
+      "status": "DONE",
+      "did": "Docs (self-update.md, README), import-boundary guard, Windows CI job, Go quality + simplification reviews with fixes, all quickstart §1 gates green",
+      "files": [
+        "docs/self-update.md",
+        "README.md",
+        "internal/selfupdate/boundary_test.go",
+        ".github/workflows/ci.yml",
+        "internal/app",
+        "internal/selfupdate",
+        "internal/ui/fyneui",
+        "cmd/fallout-tracker"
+      ],
+      "wave": "T062-T067"
+    },
+    "T064": {
+      "status": "DONE",
+      "did": "Docs (self-update.md, README), import-boundary guard, Windows CI job, Go quality + simplification reviews with fixes, all quickstart §1 gates green",
+      "files": [
+        "docs/self-update.md",
+        "README.md",
+        "internal/selfupdate/boundary_test.go",
+        ".github/workflows/ci.yml",
+        "internal/app",
+        "internal/selfupdate",
+        "internal/ui/fyneui",
+        "cmd/fallout-tracker"
+      ],
+      "wave": "T062-T067"
+    },
+    "T065": {
+      "status": "DONE",
+      "did": "Docs (self-update.md, README), import-boundary guard, Windows CI job, Go quality + simplification reviews with fixes, all quickstart §1 gates green",
+      "files": [
+        "docs/self-update.md",
+        "README.md",
+        "internal/selfupdate/boundary_test.go",
+        ".github/workflows/ci.yml",
+        "internal/app",
+        "internal/selfupdate",
+        "internal/ui/fyneui",
+        "cmd/fallout-tracker"
+      ],
+      "wave": "T062-T067"
+    },
+    "T066": {
+      "status": "DONE",
+      "did": "Docs (self-update.md, README), import-boundary guard, Windows CI job, Go quality + simplification reviews with fixes, all quickstart §1 gates green",
+      "files": [
+        "docs/self-update.md",
+        "README.md",
+        "internal/selfupdate/boundary_test.go",
+        ".github/workflows/ci.yml",
+        "internal/app",
+        "internal/selfupdate",
+        "internal/ui/fyneui",
+        "cmd/fallout-tracker"
+      ],
+      "wave": "T062-T067"
+    },
+    "T067": {
+      "status": "DONE",
+      "did": "Docs (self-update.md, README), import-boundary guard, Windows CI job, Go quality + simplification reviews with fixes, all quickstart §1 gates green",
+      "files": [
+        "docs/self-update.md",
+        "README.md",
+        "internal/selfupdate/boundary_test.go",
+        ".github/workflows/ci.yml",
+        "internal/app",
+        "internal/selfupdate",
+        "internal/ui/fyneui",
+        "cmd/fallout-tracker"
+      ],
+      "wave": "T062-T067"
+    },
+    "T070": {
+      "status": "DONE",
+      "did": "A file: or :memory: database keeps updates on and stops at prepare; the lock guarantee narrowed to the startup cleanup; UpdateSettingsRepository recorded as its own port",
+      "files": [
+        "cmd/fallout-tracker/main.go",
+        "cmd/fallout-tracker/main_test.go",
+        "internal/selfupdate/stager.go",
+        "specs/005-self-update/data-model.md",
+        "specs/005-self-update/contracts/update-apply-protocol.md",
+        "specs/005-self-update/plan.md",
+        "specs/005-self-update/tasks.md"
+      ],
+      "wave": "T070-T072"
+    },
+    "T071": {
+      "status": "DONE",
+      "did": "A file: or :memory: database keeps updates on and stops at prepare; the lock guarantee narrowed to the startup cleanup; UpdateSettingsRepository recorded as its own port",
+      "files": [
+        "cmd/fallout-tracker/main.go",
+        "cmd/fallout-tracker/main_test.go",
+        "internal/selfupdate/stager.go",
+        "specs/005-self-update/data-model.md",
+        "specs/005-self-update/contracts/update-apply-protocol.md",
+        "specs/005-self-update/plan.md",
+        "specs/005-self-update/tasks.md"
+      ],
+      "wave": "T070-T072"
+    },
+    "T072": {
+      "status": "DONE",
+      "did": "A file: or :memory: database keeps updates on and stops at prepare; the lock guarantee narrowed to the startup cleanup; UpdateSettingsRepository recorded as its own port",
+      "files": [
+        "cmd/fallout-tracker/main.go",
+        "cmd/fallout-tracker/main_test.go",
+        "internal/selfupdate/stager.go",
+        "specs/005-self-update/data-model.md",
+        "specs/005-self-update/contracts/update-apply-protocol.md",
+        "specs/005-self-update/plan.md",
+        "specs/005-self-update/tasks.md"
+      ],
+      "wave": "T070-T072"
+    }
+  },
+  "verified": [
+    {
+      "what": "generated sqlc code and DB docs match a regeneration",
+      "command": "/private/tmp/claude-501/-Users-olegbalunenko-Code-Go-github-com-obalunenko-fallout/8c9b016b-c2e4-4548-9b4f-91ee0f039e99/scratchpad/regen-check.sh",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 3.5,
+      "result": "no output",
+      "commit": "544dec1",
+      "tree": "53199bc4dd1b0e1331b4111657185e34e66482d6"
+    },
+    {
+      "what": "full test suite",
+      "command": "go test ./...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 13.6,
+      "result": "ld: warning: ignoring duplicate libraries: '-lobjc' · # github.com/obalunenko/fallout/cmd/fallout-tracker.test · ld: warning: ignoring duplicate libraries: '-lobjc'",
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
+    },
+    {
+      "what": "race detector on app and selfupdate",
+      "command": "go test -race ./internal/app/... ./internal/selfupdate/...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 6.8,
+      "result": "ok  \tgithub.com/obalunenko/fallout/internal/app\t(cached) · ok  \tgithub.com/obalunenko/fallout/internal/selfupdate\t6.463s",
+      "commit": "544dec1",
+      "tree": "4418f2992ca8e624f511ac6911270f57812105a9"
+    },
+    {
+      "what": "race detector on the Fyne update UI",
+      "command": "go test -race ./internal/ui/fyneui/...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 10.5,
+      "result": "ok  \tgithub.com/obalunenko/fallout/internal/ui/fyneui\t9.743s · # github.com/obalunenko/fallout/internal/ui/fyneui.test · ld: warning: ignoring duplicate libraries: '-lobjc'",
+      "commit": "544dec1",
+      "tree": "4418f2992ca8e624f511ac6911270f57812105a9"
+    },
+    {
+      "what": "go vet",
+      "command": "go vet ./...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.4,
+      "result": "no output",
+      "commit": "544dec1",
+      "tree": "7a9a427c9cdde34bc153d43f0ff613f2beb5392d"
+    },
+    {
+      "what": "golangci-lint",
+      "command": "make lint",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 2.0,
+      "result": "GOBIN=/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/tools/bin go -C ./tools/golangci-lint install github.com/golangci/golangci-lint/v2/cmd/golangci-lint · ./tools/bin/golangci-lint run ./... · 0 issues.",
+      "commit": "544dec1",
+      "tree": "7a9a427c9cdde34bc153d43f0ff613f2beb5392d"
+    },
+    {
+      "what": "build",
+      "command": "make build",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 2.4,
+      "result": "mkdir -p ./bin · go build -ldflags \"-X main.version=v0.5.0-7-g544dec1-dirty -extldflags=-Wl,-no_warn_duplicate_libraries\" -o ./bin/fallout-tracker ./cmd/fallout-tracker",
+      "commit": "544dec1",
+      "tree": "4f88d7c51a93f931fcae3c51f6da87e61c9bffb6"
+    },
+    {
+      "what": "GoReleaser configs",
+      "command": "make goreleaser-check",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 1.1,
+      "result": "  • checking                                  path=.goreleaser.darwin.yaml ·   • 1 configuration file(s) validated ·   • thanks for using GoReleaser!",
+      "commit": "544dec1",
+      "tree": "7a9a427c9cdde34bc153d43f0ff613f2beb5392d"
+    },
+    {
+      "what": "Windows compile of selfupdate",
+      "command": "env GOOS=windows go vet ./internal/selfupdate/...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.1,
+      "result": "no output",
+      "commit": "544dec1",
+      "tree": "7a9a427c9cdde34bc153d43f0ff613f2beb5392d"
+    },
+    {
+      "what": "independent requirements check (FR-001..FR-033 against the diff, no plan or tasks)",
+      "result": "23 met, 10 at risk; at-risk FR-024, FR-030, FR-031 closed by code plus tests; the rest recorded as concerns"
+    },
+    {
+      "what": "FR-034 judged inline (left out of the worker's extract)",
+      "result": "met: internal/selfupdate/verify.go, Makefile release-compat-check, release.yml publish job; verify_test.go, verify_cmd_test.go; T061 real run on v0.5.0 exit 0, corrupted asset rejected"
+    },
+    {
+      "what": "T061 quickstart §2 release check against the real v0.5.0 release",
+      "result": "exit 0 with three ok lines; one appended byte fails with a digest mismatch (verifier exit 1, make exit 2)"
+    },
+    {
+      "what": "smoke launch of an official-flagged v0.0.1 build",
+      "result": "started, automatic check reached GitHub and offered v0.5.0; a download someone started in that window was cancelled at quit and left no .download or .new"
+    },
+    {
+      "what": "Two independent reviews (correctness/safety and quality/layering) of the full diff, as the high risk tier requires",
+      "result": "Neither found a digest or host bypass, a path that publishes an unchecked release, a data race, or data loss. 4 risks from each review and the cheap nits were fixed with tests; the rest are recorded as concerns."
+    },
+    {
+      "what": "Each new regression test fails with its fix reverted (symlinked database, focused-button Escape, Escape over another dialog, assistant update-port scan)",
+      "result": "All four fail without the fix and pass with it"
+    },
+    {
+      "what": "Release stamp check script against real v0.5.0 assets and a locally stamped build",
+      "result": "Reads build info from all three assets including the macOS universal file; accepts the matching tag, rejects a missing official marker and a wrong or prefix tag"
+    },
+    {
+      "what": "Shared libraries the Linux release binary needs (debug/elf on the v0.5.0 asset)",
+      "result": "Only libGL.so.1 and libX11.so.6 beyond libc and libm, which the publish job installs"
+    },
+    {
+      "what": "regenerated sqlc code and DB docs unchanged",
+      "command": "make sqlc-generate db-doc-generate && git diff --exit-code -- internal/store/sqlite/dbgen docs/db",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 3.6,
+      "result": "2026/11/29 20:04:26 OK   00044_add_assistant_connection.sql (1.03ms) · 2026/11/29 20:04:26 OK   00045_add_update_settings.sql (297.83µs) · 2026/11/29 20:04:26 goose: successfully migrated database to version: 45",
+      "commit": "544dec1",
+      "tree": "0e6f2949c4f137ca94a71039fae2d4217aeb1291"
+    },
+    {
+      "what": "vet",
+      "command": "go vet ./...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.3,
+      "result": "no output",
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
+    },
+    {
+      "what": "lint",
+      "command": "make lint",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 2.3,
+      "result": "GOBIN=/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/tools/bin go -C ./tools/golangci-lint install github.com/golangci/golangci-lint/v2/cmd/golangci-lint · ./tools/bin/golangci-lint run ./... · 0 issues.",
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
+    },
+    {
+      "what": "goreleaser configs",
+      "command": "make goreleaser-check",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 1.2,
+      "result": "  • checking                                  path=.goreleaser.darwin.yaml ·   • 1 configuration file(s) validated ·   • thanks for using GoReleaser!",
+      "commit": "544dec1",
+      "tree": "0e6f2949c4f137ca94a71039fae2d4217aeb1291"
+    },
+    {
+      "what": "selfupdate vet for Windows",
+      "command": "env GOOS=windows CGO_ENABLED=0 go vet ./internal/selfupdate/...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.1,
+      "result": "no output",
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
+    },
+    {
+      "what": "workflows lint (pre-existing SC2054 on the macOS build step ignored)",
+      "command": "actionlint -ignore SC2054 .github/workflows/release.yml .github/workflows/ci.yml",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.1,
+      "result": "no output",
+      "commit": "544dec1",
+      "tree": "0e6f2949c4f137ca94a71039fae2d4217aeb1291"
+    },
+    {
+      "what": "race: app and selfupdate",
+      "command": "go test -race ./internal/app/... ./internal/selfupdate/...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 7.7,
+      "result": "ok  \tgithub.com/obalunenko/fallout/internal/app\t(cached) · ok  \tgithub.com/obalunenko/fallout/internal/selfupdate\t6.628s",
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
+    },
+    {
+      "what": "race: UI and cmd",
+      "command": "go test -race ./internal/ui/fyneui/... ./cmd/...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 3.5,
+      "result": "ld: warning: ignoring duplicate libraries: '-lobjc' · # github.com/obalunenko/fallout/cmd/fallout-tracker.test · ld: warning: ignoring duplicate libraries: '-lobjc'",
+      "commit": "544dec1",
+      "tree": "0e6f2949c4f137ca94a71039fae2d4217aeb1291"
+    },
+    {
+      "what": "Mutation check of the update lock tests",
+      "result": "Each of three mutations fails the new tests: Stage without the lock, cleanup ignoring the lock, and a shared flock."
+    },
+    {
+      "what": "Review finding: an unanchored fallout-tracker ignore rule",
+      "result": "It hid cmd/fallout-tracker/ from git status. Anchored to /fallout-tracker: the root binary stays ignored and the five new cmd files show again."
+    },
+    {
+      "what": "selfupdate lint for Windows",
+      "command": "env GOOS=windows CGO_ENABLED=0 ./tools/bin/golangci-lint run ./internal/selfupdate/...",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.6,
+      "result": "0 issues.",
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
+    },
+    {
+      "what": "selfupdate tests compile for Windows",
+      "command": "env GOOS=windows CGO_ENABLED=0 go test -c -o /dev/null ./internal/selfupdate/",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.6,
+      "result": "no output",
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
+    },
+    {
+      "what": "selfupdate tests on Linux (text file busy retry)",
+      "command": "docker run --rm -v \"$PWD\":/src -w /src -e GOTOOLCHAIN=auto golang:1.27 go test -count=1 ./internal/selfupdate/",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 24.9,
+      "result": "go: downloading golang.org/x/mod v0.43.0 · go: downloading golang.org/x/sync v0.25.0 · go: downloading go.yaml.in/yaml/v3 v3.0.6",
+      "commit": "6688cc1",
+      "tree": "404356f9a5a47e343d9ce432aa02619275764b4d"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Built Foundational waves 2 and 3 inline in dependency order",
+      "why": "dispatch-briefs paired dependent tasks (T011 needs T006 and T008, T014 needs T013) across parallel workers",
+      "rejected": "dispatching the printed briefs as written",
+      "by": "agent",
+      "at": "2026-11-28T21:45:09.765Z"
+    },
+    {
+      "decision": "Split US2 into an adapter worker and an app/UI worker, cmd wiring inline; ran US3 and US4 in parallel",
+      "why": "disjoint packages; workers kept the shared test binaries compiling with stubs",
+      "rejected": "one worker for all 16 US2 tasks; strictly sequential US3/US4",
+      "by": "agent",
+      "at": "2026-11-28T21:45:09.765Z"
+    },
+    {
+      "decision": "Added app.ErrAssetUnverified",
+      "why": "the service must tell a verify failure from a download failure without importing the adapter",
+      "rejected": "inferring the step from progress state alone",
+      "by": "agent",
+      "at": "2026-11-28T21:45:09.765Z"
+    },
+    {
+      "decision": "A trial launch marks healthy even when the update service cannot be built",
+      "why": "an unrelated setup error must not make the parent roll back a working version",
+      "rejected": "health mark inside the service wiring",
+      "by": "agent",
+      "at": "2026-11-28T21:45:09.765Z"
+    },
+    {
+      "decision": "Rollback checks <exe>.old first and puts the new file back if the restore rename fails",
+      "why": "the install path must never end up empty (found by the requirements check)",
+      "rejected": "protocol steps as literally written",
+      "by": "agent",
+      "at": "2026-11-28T21:45:09.765Z"
+    },
+    {
+      "decision": "Release listing follows redirects only on the same scheme and host; tag builds pin GORELEASER_CURRENT_TAG",
+      "why": "FR-030 and FR-031 at risk in the requirements check",
+      "rejected": "default redirect policy; goreleaser tag detection",
+      "by": "agent",
+      "at": "2026-11-28T21:45:09.765Z"
+    },
+    {
+      "decision": "release.yml rewrites untagged-* in the draft copy's download URLs to the tag",
+      "why": "draft assets carry a placeholder tag, which contract v1 rejects",
+      "rejected": "only setting draft=false as contract §5 says",
+      "by": "agent",
+      "at": "2026-11-28T21:45:09.765Z"
+    },
+    {
+      "decision": "A launch leaves a non-failed recovery record younger than 3 minutes alone, and counts an interrupted applying record as a success only from ConfirmStarted once its own window has started",
+      "why": "A second launch during an update deleted <exe>.old and made the healthy trial roll back into failed{recovery}; counting success in Load contradicted FR-023",
+      "rejected": "A single-instance guard (new feature, out of scope) and treating applying as failed (no parent left to roll back)",
+      "by": "agent",
+      "at": "2026-11-29T10:37:40.330Z"
+    },
+    {
+      "decision": "UpdateService.Shutdown replaces cmd's PendingApply/DiscardPending choice, and a Disabled config gives cmd a real unavailable service when the adapters cannot be built",
+      "why": "Moves FR-017 behavior out of untested cmd code into tested app code, and the UI no longer claims an official build is a development build",
+      "rejected": "Keeping a nil Updater with UI fallback text",
+      "by": "agent",
+      "at": "2026-11-29T10:37:40.330Z"
+    },
+    {
+      "decision": "OnStatusChange returns an unsubscribe that waits for an in-flight notification; fyneui.Run defers it",
+      "why": "After Fyne drains its queue, fyne.Do runs inline on the caller, so a late status change could redraw a closed window off the main goroutine",
+      "rejected": "A closed flag in the controller",
+      "by": "agent",
+      "at": "2026-11-29T10:37:40.330Z"
+    },
+    {
+      "decision": "The publish job checks each asset's build info for -X main.version=<tag without v> and -X main.distribution=github-release",
+      "why": "FR-031: the digest check alone passes a binary built with a drifted goreleaser config",
+      "rejected": "Adding the check to selfupdate-verify, which would change release contract §7 and fail on pre-self-update releases",
+      "by": "agent",
+      "at": "2026-11-29T10:37:40.330Z"
+    },
+    {
+      "decision": "Kept UpdateStatus.Revision, the panel's checks WaitGroup, the exported NewAttemptID seam, the trial/journal cleanup duplication, and the four remove seams",
+      "why": "Data model specifies Revision; the others are test seams or protocol code whose refactor risks the frozen behavior for little gain",
+      "rejected": "Review B's optional simplifications",
+      "by": "agent",
+      "at": "2026-11-29T10:37:40.330Z"
+    },
+    {
+      "decision": "Guard startup cleanup of .download and .new with an exclusive OS lock on update.lock in the config folder, taken at startup cleanup or the first download and held until exit",
+      "why": "A download and a postponed restart have no recovery record, so only a lock tells a second copy that the files are in use",
+      "rejected": "File age checks (a postponed .new can be hours old); a lock next to the executable (a visible file, and it fails in read-only folders)",
+      "by": "agent",
+      "at": "2026-11-29T12:10:18.488Z"
+    },
+    {
+      "decision": "Keep the lock as a raw descriptor or handle that is never closed in production",
+      "why": "An *os.File finalizer could release the lock once the Stager is unreachable during apply; O_CLOEXEC and a non-inheritable handle keep children from holding it",
+      "rejected": "An *os.File kept in a package variable",
+      "by": "agent",
+      "at": "2026-11-29T12:10:18.488Z"
+    },
+    {
+      "decision": "Anchor the root binary ignore rule as /fallout-tracker",
+      "why": "The unanchored rule also matched the cmd/fallout-tracker directory",
+      "rejected": "Removing the rule",
+      "by": "agent",
+      "at": "2026-11-29T12:10:18.488Z"
+    },
+    {
+      "decision": "Drop T068 (three-system matrix in a fork and the failure drills) and T069 (set SELFUPDATE_OLDEST_VERSION after the first release); the first real releases on macOS are the check",
+      "why": "Home use on macOS only; the GM asked for a simpler process without the heavy manual checks",
+      "id": "drop-T068-T069",
+      "by": "you",
+      "at": "2026-11-29T14:39:25.815Z"
+    },
+    {
+      "decision": "T071: narrow the lock guarantee to the startup cleanup in the data model and the protocol instead of refusing to download without the lock",
+      "why": "Home use on one Mac; two copies downloading at once is unlikely, and a broken update fails at apply or start and rolls back",
+      "rejected": "A new prepare failure for a download while another copy runs",
+      "by": "agent",
+      "at": "2026-11-29T15:14:02.275Z"
+    },
+    {
+      "decision": "T072: keep UpdateSettingsRepository a port of its own and record it, instead of embedding it in EncounterRepository",
+      "why": "app.Service then cannot reach the update setting (FR-029)",
+      "rejected": "Embedding it as T006 first said",
+      "by": "agent",
+      "at": "2026-11-29T15:14:02.275Z"
+    }
+  ],
+  "concerns": [
+    {
+      "note": "T068 not run: quickstart §3 three-OS end-to-end matrix in a test fork and §4 failure drills (SC-001, SC-002, SC-006, SC-009..SC-013, SC-015). Windows paths are only cross-compiled; the selfupdate-windows CI job has not run yet.",
+      "step": "implement"
+    },
+    {
+      "note": "T069 waits for the first self-updating release (set SELFUPDATE_OLDEST_VERSION in a follow-up PR), so implement cannot reach implemented in this PR.",
+      "step": "implement"
+    },
+    {
+      "note": "Contract text drift to amend: §5 step 3 should mention the untagged-* URL rewrite; §7 says one ok line per target but Verify prints one per asset (darwin targets share a line); trial MarkHealthy also requires state applying; quickstart §2 says exit 1 but make exits 2.",
+      "step": "implement"
+    },
+    {
+      "note": "No single-instance guard: a second launch of the new version during a trial can finish the attempt via TakeOutcome §5, so the trial cannot mark healthy and the parent kills it after 60 s (the rollback now keeps an executable and records recovery). A second instance can also remove a postponed .new (apply then fails safely at step 4).",
+      "step": "implement"
+    },
+    {
+      "note": "FR-003 vs data-model §4: manual checks are refused from preparing through ready-to-restart, so a postponed restart blocks checks for the rest of the run.",
+      "step": "implement"
+    },
+    {
+      "note": "FR-028 edges: if os.Executable, UserConfigDir or Getwd fail on an official build, the UI shows the official-builds-only text; a recovery failure is only visible on a later launch.",
+      "step": "implement"
+    },
+    {
+      "note": "cmd run() wiring (PendingApply, DiscardPending, OnStarted to MarkHealthy, ordered shutdown before apply) has no automated test; only the manual quickstart §3 covers it. Escape after Tab-focusing a dialog button goes to the button, not Later.",
+      "step": "implement"
+    },
+    {
+      "note": "Review A #4: after an interrupted rollback (failed{recovery, manual-restore}) the notice is consumed on the next launch, and a later accepted update overwrites <db>.pre-update and removes <exe>.old that the manual restore needs. Needs a recovery-pending guard on Accept; double fault, not fixed.",
+      "step": "implement"
+    },
+    {
+      "note": "An interrupted update with no live parent has no automatic rollback: if the new version keeps failing to show its window, <exe>.old is kept for docs/self-update.md#manual-restore but nothing restores it.",
+      "step": "implement"
+    },
+    {
+      "note": "No single-instance guard remains: a second launch while a staged <exe>.new waits for its restart removes it in CleanupStale (apply then fails safely). The trial-wrecking case is fixed by the 3-minute live-record rule.",
+      "step": "implement"
+    },
+    {
+      "note": "Review A #7/#8, not fixed: a db.Close error is only logged before apply copies the database; consumeFailure marks a notice consumed before the window shows it; directory entries are not fsynced after renames.",
+      "step": "implement"
+    },
+    {
+      "note": "Unverified until T068: that GitHub returns sha256 digests for draft-release assets and that gh release edit finds a draft by tag. Both fail safe (no publish).",
+      "step": "implement"
+    },
+    {
+      "note": "FR-003 vs data-model §4 still open: Check for updates stays disabled from preparing through ready-to-restart, so a postponed restart blocks manual checks for the run. Left for the GM-facing decision.",
+      "step": "implement"
+    },
+    {
+      "note": "simplified: a copy that cannot take the lock downloads without it. If the holder quits first, a third launch removes that copy's update, and its restart fails at apply. Refuse to download without the lock if that binds.",
+      "step": "implement"
+    },
+    {
+      "note": "Two copies downloading at the same moment share <exe>.download. The streamed digest covers only the bytes each copy wrote, so a .new could be corrupt; the trial would then fail and roll back.",
+      "step": "implement"
+    },
+    {
+      "note": "Skipped at the GM's request (simpler process, home use): the independent requirements check and the high-tier reviews of the convergence changes. The automated gates ran.",
+      "step": "implement"
+    }
+  ],
+  "coverage": {
+    "FR-001": {
+      "tests": [
+        "internal/ui/fyneui/update_flow_test.go::TestUpdateFlowFromCheckToRestart; internal/app/update_service_test.go (StartAutomaticCheck)"
+      ]
+    },
+    "FR-002": {
+      "tests": [
+        "internal/store/sqlite/update_settings_repository_test.go; internal/ui/fyneui/update_dialog_test.go::TestUpdatesDialogAutoCheckBox"
+      ]
+    },
+    "FR-003": {
+      "tests": [
+        "internal/app/update_service_test.go (CheckNow)"
+      ]
+    },
+    "FR-005..FR-007, FR-009, FR-014": {
+      "tests": [
+        "internal/app/update_policy_test.go"
+      ]
+    },
+    "FR-008, FR-013, FR-016, FR-017, FR-018": {
+      "tests": [
+        "internal/ui/fyneui/update_flow_test.go (real service",
+        "real dialogs)"
+      ]
+    },
+    "FR-010": {
+      "tests": [
+        "internal/ui/fyneui/update_dialog_test.go (offer notes plain text)"
+      ]
+    },
+    "FR-011": {
+      "tests": [
+        "internal/ui/fyneui/update_dialog_test.go::TestUpdateOfferEscapeWithAFocusedButtonDefers",
+        "TestUpdateOfferEscapeOverAnotherDialog"
+      ]
+    },
+    "FR-012": {
+      "tests": [
+        "internal/app/update_policy_test.go::TestNewInstalledBuild; cmd/fallout-tracker/build_info_test.go"
+      ]
+    },
+    "FR-015": {
+      "tests": [
+        "internal/selfupdate/stager_test.go"
+      ]
+    },
+    "FR-019": {
+      "tests": [
+        "internal/app/update_service_test.go (ErrUpdateBusy)"
+      ]
+    },
+    "FR-020": {
+      "assumes": "cmd/fallout-tracker/main.go run() returns before ApplyAndRelaunch; manual quickstart §3"
+    },
+    "FR-021..FR-025": {
+      "tests": [
+        "internal/selfupdate/apply_test.go (fixture processes",
+        "real renames)"
+      ]
+    },
+    "FR-026, FR-028": {
+      "tests": [
+        "internal/selfupdate/stager_test.go; internal/app/update_service_test.go (failure table",
+        "planted secret)"
+      ]
+    },
+    "FR-027": {
+      "tests": [
+        "internal/ui/fyneui/update_dialog_test.go::TestBackgroundCheckFailureOpensNoDialog"
+      ]
+    },
+    "FR-029": {
+      "tests": [
+        "internal/selfupdate/boundary_test.go::TestImportBoundaries",
+        "TestAssistantHasNoUpdatePort"
+      ]
+    },
+    "FR-030": {
+      "tests": [
+        "internal/selfupdate/github_source_test.go::TestGitHubSourceFollowsRedirectsOnlyOnTheAPIHost; stager_test.go host checks"
+      ]
+    },
+    "FR-031, FR-032": {
+      "assumes": "goreleaser ldflags, GORELEASER_CURRENT_TAG and release.yml draft, check, publish; proven only by a real tag release"
+    },
+    "FR-033": {
+      "tests": [
+        "internal/app/update_policy_test.go::TestInstalledBuildAssetName; manual per OS"
+      ]
+    },
+    "FR-034": {
+      "tests": [
+        "internal/selfupdate/verify_test.go; cmd/fallout-tracker/verify_cmd_test.go; T061 real run"
+      ]
+    },
+    "FR-023": {
+      "tests": [
+        "internal/selfupdate/journal_test.go::TestJournalConfirmStarted",
+        "TestJournalLeavesAnAttemptInProgressAlone; internal/app/update_service_test.go::TestUpdateServiceConfirmStarted"
+      ]
+    },
+    "FR-017": {
+      "tests": [
+        "internal/selfupdate/stager_test.go::TestStagerKeepsItsUpdateFromASecondCopy",
+        "internal/selfupdate/stager_test.go::TestStagerCleanupStale/keeps_the_update_of_another_running_copy"
+      ]
+    },
+    "FR-031": {
+      "tests": [
+        ".github/workflows/release.yml::Check the version stamped into each binary (script run against v0.5.0 assets and a stamped build)"
+      ]
+    },
+    "FR-022": {
+      "tests": [
+        "cmd/fallout-tracker/main_test.go::TestNewUpdateServiceUsesTheLinkedDatabase"
+      ]
+    },
+    "FR-026": {
+      "tests": [
+        "cmd/fallout-tracker/main_test.go::TestNewUpdateServiceKeepsADatabaseURI"
+      ]
+    }
+  },
+  "step_summaries": {
+    "implement": {
+      "summary": "Convergence tasks T070-T072: database URIs keep updates on, the lock guarantee matches the code, and the separate settings port is recorded"
+    }
+  },
+  "last_action": "Closed T070-T072 and re-ran the gates",
+  "risk": {
+    "tier": "high",
+    "computed": "high",
+    "reasons": [
+      "touches .github/workflows/ci.yml, .github/workflows/release.yml, internal/store/sqlite/migrations/00043_add_player_character_details.sql and 5 more"
+    ]
+  },
+  "amendments": [
+    {
+      "what": "Contracts and quickstart now describe the untagged-URL rewrite, one ok line per asset, the applying-state health check, and make exit 2.",
+      "why": "Implement found the contract text behind the built and tested behavior.",
+      "by": "ai",
+      "replanned": false,
+      "at": "2026-11-29T10:05:57.946Z"
+    },
+    {
+      "what": "Apply protocol §5 now leaves a record younger than 3 minutes alone and counts an interrupted update only after the new version shows its window; Shutdown replaces PendingApply/DiscardPending, and OnStatusChange returns unsubscribe.",
+      "why": "The two independent reviews found that a second launch could wreck an update and that §5 counted success before the window opened, against FR-023.",
+      "by": "ai",
+      "replanned": false,
+      "at": "2026-11-29T10:31:10.141Z"
+    },
+    {
+      "what": "Startup cleanup removes <exe>.download and <exe>.new only while it holds update.lock next to the recovery record, and protocol v1 freezes the lock.",
+      "why": "Review: a second tracker launch deleted the download or waiting update of the copy already running (FR-017).",
+      "by": "ai",
+      "replanned": false,
+      "at": "2026-11-29T12:10:18.416Z"
+    }
+  ],
+  "convergeStartedAt": "2026-11-29T15:14:41.926Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-11-29T14:58:08.791Z",
+      "by": "extension",
+      "finishedAt": "2026-11-29T15:10:47.723Z",
+      "added": [
+        "T070",
+        "T071",
+        "T072"
+      ]
+    },
+    {
+      "startedAt": "2026-11-29T15:14:41.959Z",
+      "by": "extension",
+      "finishedAt": "2026-11-29T15:15:03.133Z",
+      "added": [],
+      "completed": true
+    }
+  ]
+}

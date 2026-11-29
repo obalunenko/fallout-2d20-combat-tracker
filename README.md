@@ -102,6 +102,14 @@ make tools-verify
 - `internal/store/sqlite/sqlc/schema.sql` is generated from a clean database with all migrations applied.
 - DB documentation is generated from the same clean migrated state via `tbls`.
 
+## Self-update
+
+Official release builds check the project's GitHub Releases once at startup and offer newer versions with their release notes. You approve the download and, separately, the restart. The downloaded file is checked against GitHub's SHA-256 digest, and if the new version does not start, the tracker restores the previous version and its data. Open **UPDATE** in the header to check now or to turn the automatic check off. See [docs/self-update.md](docs/self-update.md).
+
+- Only builds made by the release workflow update themselves; local builds never contact GitHub.
+- No account, token, or telemetry; offline play is unaffected.
+- Releases v0.1.0–v0.5.0 have no updater: install the first self-updating release by hand.
+
 ## Run
 
 ```bash
@@ -139,8 +147,18 @@ Tag push `v*` triggers GitHub Actions workflow:
 - behavior:
   - build Linux and Windows binaries with GoReleaser
   - build macOS universal binary with GoReleaser `universal_binaries` from `.goreleaser.darwin.yaml`
+  - tag builds embed `main.distribution=github-release` and the repository, which makes them official self-updating builds
   - upload them as workflow artifacts
-  - attach binaries to GitHub Release assets for that tag
+  - attach binaries to a **draft** GitHub Release for that tag
+  - run `make release-compat-check` on the draft: the candidate's own `selfupdate-verify`, plus the oldest supported updater (`SELFUPDATE_OLDEST_VERSION`) when set
+  - publish the release only when the check passes; a failed run leaves a draft to delete by hand
+
+The asset names and digests are a contract with installed copies (constitution Principle VIII). To check a release locally:
+
+```bash
+make build
+make release-compat-check RELEASE_JSON=release.json ASSETS_DIR=assets
+```
 
 Example:
 

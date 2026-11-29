@@ -109,3 +109,11 @@ func TestUserCausedErrorsAreMarked(t *testing.T) {
 	_, err := svc.SpendThreat(t.Context(), 99)
 	require.EqualError(t, err, "not enough threat", "marking keeps the message the desktop shows")
 }
+
+func TestUpdateSentinelsAreDistinct(t *testing.T) {
+	require.NotErrorIs(t, ErrUpdateBusy, ErrUpdateStaleDecision)
+	require.NotErrorIs(t, ErrUpdateStaleDecision, ErrUpdateBusy)
+	require.NotErrorIs(t, ErrUpdateBusy, domain.ErrInvalidInput, "update errors are not user input errors")
+	require.EqualError(t, ErrUpdateBusy, "an update check or attempt is already running")
+	require.EqualError(t, ErrUpdateStaleDecision, "update decision does not match the current attempt")
+}

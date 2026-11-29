@@ -214,3 +214,10 @@ type StatProfileResistanceByLocation struct {
 	CreatedAt      time.Time
 	UpdatedAt      time.Time
 }
+
+type UpdateSetting struct {
+	ID        int64
+	AutoCheck int64
+	CreatedAt time.Time
+	UpdatedAt time.Time
+}

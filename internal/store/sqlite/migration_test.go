@@ -189,3 +189,50 @@ func queryForeignKeys(t *testing.T, db *sql.DB, table string) []foreignKey {
 	require.NoError(t, rows.Err())
 	return keys
 }
+
+func TestMigration45UpDownUpKeepsExistingRows(t *testing.T) {
+	dbPath := filepath.Join(t.TempDir(), "migration-45.db")
+	db, err := sql.Open("sqlite", sqliteDSN(dbPath))
+	require.NoError(t, err)
+	t.Cleanup(func() {
+		assert.NoError(t, db.Close())
+	})
+
+	goose.SetBaseFS(migrationsFS)
+	require.NoError(t, goose.SetDialect("sqlite3"))
+	require.NoError(t, goose.UpTo(db, "migrations", 44))
+	_, err = db.Exec(`
+		INSERT INTO campaigns (id, name, start_date)
+		VALUES ('m45-campaign', 'Migration 45', '2026-01-01 00:00:00');
+		INSERT INTO assistant_connection_settings (id, enabled, port, access_secret)
+		VALUES (1, 1, 48000, 'migration-test-secret');
+	`)
+	require.NoError(t, err)
+	const keptRows = `SELECT (SELECT GROUP_CONCAT(id) FROM campaigns) || ':' ||
+		(SELECT port || '/' || access_secret FROM assistant_connection_settings)`
+	before := queryString(t, db, keptRows)
+
+	updateSettingsPresent := func() int64 {
+		return queryInt64(t, db, `SELECT COUNT(*) FROM sqlite_schema WHERE type = 'table' AND name = 'update_settings'`)
+	}
+
+	require.NoError(t, goose.UpTo(db, "migrations", 45))
+	assert.Equal(t, int64(1), updateSettingsPresent())
+	assert.Equal(t, int64(0), queryInt64(t, db, `SELECT COUNT(*) FROM update_settings`), "up seeds no row")
+	assert.Equal(t,
+		[]string{"id", "auto_check", "created_at", "updated_at"},
+		queryColumnNames(t, db, "update_settings"),
+	)
+	_, err = db.Exec(`INSERT INTO update_settings (id) VALUES (1)`)
+	require.NoError(t, err)
+	assert.Equal(t, int64(1), queryInt64(t, db, `SELECT auto_check FROM update_settings WHERE id = 1`), "auto_check defaults to on")
+
+	require.NoError(t, goose.DownTo(db, "migrations", 44))
+	assert.Equal(t, int64(0), updateSettingsPresent())
+	assert.Equal(t, before, queryString(t, db, keptRows))
+
+	require.NoError(t, goose.UpTo(db, "migrations", 45))
+	assert.Equal(t, int64(1), updateSettingsPresent())
+	assert.Equal(t, int64(0), queryInt64(t, db, `SELECT COUNT(*) FROM update_settings`))
+	assert.Equal(t, before, queryString(t, db, keptRows))
+}
