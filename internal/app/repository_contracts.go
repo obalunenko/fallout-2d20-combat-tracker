@@ -49,6 +49,13 @@ type AssistantSettingsRepository interface {
 	SaveAssistantConnectionSettings(ctx context.Context, settings domain.AssistantConnectionSettings) error
 }
 
+// UpdateSettingsRepository stores the self-update settings.
+type UpdateSettingsRepository interface {
+	// GetUpdateSettings reports found=false when nothing is stored yet.
+	GetUpdateSettings(ctx context.Context) (settings domain.UpdateSettings, found bool, err error)
+	SaveUpdateSettings(ctx context.Context, settings domain.UpdateSettings) error
+}
+
 // AssistantActivityRepository stores the assistant activity log.
 type AssistantActivityRepository interface {
 	AppendAssistantActivity(ctx context.Context, entry domain.AssistantActivityEntry) error

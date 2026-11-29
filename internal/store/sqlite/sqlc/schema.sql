@@ -190,6 +190,13 @@ CREATE TABLE assistant_activity (
     updated_at DATETIME NOT NULL DEFAULT (STRFTIME('%Y-%m-%d %H:%M:%f', 'now'))
 );
 
+CREATE TABLE update_settings (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    auto_check INTEGER NOT NULL DEFAULT 1 CHECK (auto_check IN (0, 1)),
+    created_at DATETIME NOT NULL DEFAULT (STRFTIME('%Y-%m-%d %H:%M:%f', 'now')),
+    updated_at DATETIME NOT NULL DEFAULT (STRFTIME('%Y-%m-%d %H:%M:%f', 'now'))
+);
+
 CREATE VIEW combatant_resistance_global AS
 SELECT
     c.id AS combatant_id,

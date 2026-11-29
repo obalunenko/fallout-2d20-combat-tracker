@@ -77,13 +77,14 @@ func newMainContentWithHeader(
 	openEncounterBtn,
 	newCampaignBtn,
 	newEncounterBtn,
+	updateBtn,
 	assistantBtn *widget.Button,
 ) fyne.CanvasObject {
 	header := widget.NewLabel("PIP-BOY // FALLOUT 2D20 COMBAT TRACKER")
 	header.Alignment = fyne.TextAlignCenter
 	header.TextStyle = fyne.TextStyle{Bold: true, Monospace: true}
 	header.Importance = widget.HighImportance
-	leftControls := container.NewHBox(openCampaignBtn, openEncounterBtn)
+	leftControls := container.NewHBox(openCampaignBtn, openEncounterBtn, updateBtn)
 	if assistantBtn != nil {
 		leftControls.Add(assistantBtn)
 	}

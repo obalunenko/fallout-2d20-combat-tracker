@@ -64,6 +64,14 @@ Migration `00044` adds the assistant (MCP) connection data:
   when the action ran and are not foreign keys, so entries survive deletion of
   the entity they describe. The repository keeps only the newest 1,000 rows.
 
+## Update Settings
+
+Migration `00045` adds `update_settings`, which holds the GM's choice to check
+for application updates at startup (`auto_check`, default on). It follows the
+same pattern as `assistant_connection_settings`: a single row enforced by
+`CHECK (id = 1)`, application-wide configuration with no owner key, and no
+seed row. A missing row reads as automatic checks on.
+
 ## Deliberate Caches And Snapshots
 
 The following fields are intentionally stored even though they can be derived

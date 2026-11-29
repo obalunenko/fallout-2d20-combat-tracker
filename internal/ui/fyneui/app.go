@@ -2,6 +2,7 @@ package fyneui
 
 import (
 	"context"
+	"sync"
 	"time"
 
 	"fyne.io/fyne/v2"
@@ -20,6 +21,12 @@ type Options struct {
 	// Confirmations receives the desktop confirmer for assistant operations
 	// the client cannot confirm in conversation.
 	Confirmations *appsvc.ConfirmationRouter
+	// Updates is the self-update port. Nil shows the UPDATE control as
+	// unavailable.
+	Updates appsvc.Updater
+	// OnStarted runs once after the main window has started, before the
+	// automatic update check. It marks a trial launch healthy (R11).
+	OnStarted func()
 }
 
 // Run opens the tracker window and blocks until the app quits. On shutdown it
@@ -54,6 +61,7 @@ func Run(ctx context.Context, svc *appsvc.Service, onShutdown func(), opts Optio
 	state := &uiState{}
 	controller := newUIController(ctx, w, svc, state)
 	controller.assistant = opts.Assistant
+	controller.updates = opts.Updates
 	labels := newMainScreenLabels()
 	encounterOrder := controller.newEncounterOrderView(labels.selectedLabel)
 
@@ -82,7 +90,38 @@ func Run(ctx context.Context, svc *appsvc.Service, onShutdown func(), opts Optio
 		controller.onAssistantStatus(opts.Assistant.Status())
 	}
 
+	controller.updateBtn = screen.updateBtn
+	if opts.Updates != nil {
+		// Update changes redraw only the UPDATE control and its dialogs,
+		// never the tracker views (contracts/desktop-ui.md §6).
+		// The listener goes with the window, so a late status change, for
+		// example a download failing during the shutdown, never redraws it.
+		unsubscribeUpdates := opts.Updates.OnStatusChange(controller.onUpdateStatus)
+		defer unsubscribeUpdates()
+		controller.onUpdateStatus(opts.Updates.Status())
+	}
+	a.Lifecycle().SetOnStarted(startedHook(ctx, opts, controller.onWindowStarted))
+
 	w.SetContent(newPipBackground(screen.content))
 	w.ShowAndRun()
 	return nil
+}
+
+// startedHook returns the app's started callback. It runs opts.OnStarted,
+// then windowStarted, and then starts the automatic update check, once. The
+// check runs in the background, so it never delays the window (FR-001,
+// FR-004).
+func startedHook(ctx context.Context, opts Options, windowStarted func()) func() {
+	var once sync.Once
+	return func() {
+		once.Do(func() {
+			if opts.OnStarted != nil {
+				opts.OnStarted()
+			}
+			windowStarted()
+			if opts.Updates != nil {
+				opts.Updates.StartAutomaticCheck(ctx)
+			}
+		})
+	}
 }

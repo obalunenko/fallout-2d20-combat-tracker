@@ -8,6 +8,10 @@ builds:
     binary: fallout-tracker
     ldflags:
       - -s -w -X main.version={{.Version}}
+      # Only tag builds of the release workflow set these, so snapshot and local
+      # builds stay unofficial and never update themselves (FR-012, FR-031).
+      - -X main.distribution={{ index .Env "FALLOUT_TRACKER_DISTRIBUTION" }}
+      - -X main.updateRepository={{ index .Env "FALLOUT_TRACKER_UPDATE_REPOSITORY" }}
       # cgo repeats -lobjc per Objective-C package; Apple's ld warns about it.
       - -extldflags=-Wl,-no_warn_duplicate_libraries
     env:

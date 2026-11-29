@@ -1,0 +1,58 @@
+{
+  "url": "https://api.github.com/repos/obalunenko/fallout-2d20-combat-tracker/releases/260000001",
+  "html_url": "https://github.com/obalunenko/fallout-2d20-combat-tracker/releases/tag/v0.6.0",
+  "id": 260000001,
+  "tag_name": "v0.6.0",
+  "target_commitish": "master",
+  "name": "v0.6.0",
+  "draft": false,
+  "immutable": false,
+  "prerelease": false,
+  "created_at": "2026-11-20T10:00:00Z",
+  "published_at": "2026-11-20T10:05:00Z",
+  "body": "## What's Changed\n* feat: self-update",
+  "assets": [
+    {
+      "url": "https://api.github.com/repos/obalunenko/fallout-2d20-combat-tracker/releases/assets/310000001",
+      "id": 310000001,
+      "name": "fallout-tracker-darwin-universal",
+      "label": "",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 32,
+      "digest": "sha256:360cebfd30506d9d53671766fff9872875c06c7d0bb3561c908a47a6d140d8d2",
+      "download_count": 0,
+      "created_at": "2026-11-20T10:01:00Z",
+      "updated_at": "2026-11-20T10:01:30Z",
+      "browser_download_url": "https://github.com/obalunenko/fallout-2d20-combat-tracker/releases/download/v0.6.0/fallout-tracker-darwin-universal"
+    },
+    {
+      "url": "https://api.github.com/repos/obalunenko/fallout-2d20-combat-tracker/releases/assets/310000002",
+      "id": 310000002,
+      "name": "fallout-tracker-linux-amd64",
+      "label": "",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 27,
+      "digest": "sha256:d12625c251086bc06e55046f619b6b5a475bdc9b89904f8d9c03cf11f2db98ab",
+      "download_count": 0,
+      "created_at": "2026-11-20T10:01:00Z",
+      "updated_at": "2026-11-20T10:01:20Z",
+      "browser_download_url": "https://github.com/obalunenko/fallout-2d20-combat-tracker/releases/download/v0.6.0/fallout-tracker-linux-amd64"
+    },
+    {
+      "url": "https://api.github.com/repos/obalunenko/fallout-2d20-combat-tracker/releases/assets/310000003",
+      "id": 310000003,
+      "name": "fallout-tracker-windows-amd64.exe",
+      "label": "",
+      "content_type": "application/x-msdos-program",
+      "state": "uploaded",
+      "size": 29,
+      "digest": "sha256:3e898dacf59b92ba27343aaa0c1aad0d06e4ce7e3e20769a83b987c43399a2fb",
+      "download_count": 0,
+      "created_at": "2026-11-20T10:01:00Z",
+      "updated_at": "2026-11-20T10:01:25Z",
+      "browser_download_url": "https://github.com/obalunenko/fallout-2d20-combat-tracker/releases/download/v0.6.0/fallout-tracker-windows-amd64.exe"
+    }
+  ]
+}

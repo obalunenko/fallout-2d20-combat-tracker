@@ -67,3 +67,25 @@ jobs:
 
       - name: Build
         run: make build
+
+  # The self-update adapter renames and starts executables, which behaves
+  # differently on Windows (R18). Its tests need no cgo or GUI libraries.
+  selfupdate-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+
+      - name: Test internal/selfupdate
+        shell: bash
+        env:
+          CGO_ENABLED: "0"
+        run: go test ./internal/selfupdate/...
