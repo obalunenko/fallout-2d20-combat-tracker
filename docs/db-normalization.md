@@ -12,7 +12,7 @@ These tables and columns are the primary relational state:
 | ---- | ----------------- |
 | Campaigns | `campaigns` |
 | Players | `players` |
-| Player characters | `player_characters` plus their `stat_profiles` row |
+| Player characters | `player_characters` (identity, availability, exact notes), their `stat_profiles` row, and `player_character_special_attributes` |
 | Encounters | `encounters` for encounter identity, round, active turn index, AP, and threat |
 | Combatants | `combatants` for encounter membership/order; their `stat_profiles` row is canonical for NPC and unlinked combatants |
 | Monster templates | `monster_templates` plus their `stat_profiles` row |
@@ -33,8 +33,44 @@ views are compatibility views over the normalized stat-profile table.
 `player_characters` does not store `campaign_id`; a character's campaign is
 derived through `player_characters.player_id -> players.campaign_id`.
 
+S.P.E.C.I.A.L. is normalized through the stable seven-row
+`special_attributes` dictionary and one positive integer row per character and
+attribute in `player_character_special_attributes`. Migration `00043` gives
+existing characters blank notes and a complete profile with every value set to
+1. Notes remain owned by `player_characters` and are stored without trimming so
+intentional whitespace and line breaks survive a round trip.
+
 `combatants` does not store `active`; active combatants are derived from
 `combatants.position = encounters.turn_index`.
+
+## Assistant Connection And Audit Data
+
+Migration `00044` adds the assistant (MCP) connection data:
+
+- `encounter_logs.source` records who performed a logged operation. It is a
+  `TEXT` column with `CHECK (source IN ('desktop', 'assistant'))` and a
+  `'desktop'` default that backfills existing rows. It is not a dictionary
+  table: it is a two-value audit attribute of a log entry, not a combat stat
+  dimension, so the preference for dictionary tables and row-based data does
+  not apply.
+- `assistant_connection_settings` holds the GM's connection choice (enabled
+  flag, loopback port, access secret). Like `app_state`, it is a single row
+  enforced by `CHECK (id = 1)`: it is application-wide configuration, not
+  per-campaign data, so it has no owner key. The migration seeds no row; the
+  application creates it on first read.
+- `assistant_activity` is an append-only audit log. Its `entity_kind` and
+  `outcome` columns are CHECK-constrained enums for the same reason as
+  `encounter_logs.source`. `entity_id` and `entity_label` are snapshots taken
+  when the action ran and are not foreign keys, so entries survive deletion of
+  the entity they describe. The repository keeps only the newest 1,000 rows.
+
+## Update Settings
+
+Migration `00045` adds `update_settings`, which holds the GM's choice to check
+for application updates at startup (`auto_check`, default on). It follows the
+same pattern as `assistant_connection_settings`: a single row enforced by
+`CHECK (id = 1)`, application-wide configuration with no owner key, and no
+seed row. A missing row reads as automatic checks on.
 
 ## Deliberate Caches And Snapshots
 
@@ -44,8 +80,8 @@ from other tables:
 | Field(s) | Type | Reason | Refresh path |
 | -------- | ---- | ------ | ------------ |
 | `combatants.position` | Ordered snapshot | Preserves encounter initiative order without depending on mutable stats or names. | Rewritten whenever an encounter is saved. |
-| `combatants.name` for linked party combatants | Snapshot/fallback | Keeps a combatant-readable name if the party character link is removed or the row is inspected directly. Normal app reads prefer the linked player character name. | Rewritten whenever an encounter is saved. |
-| `combatants.stat_profile_id` for linked party combatants | Snapshot/fallback | Every combatant owns a profile for uniform lifecycle and fallback reads. Normal app reads prefer the linked player character profile when `player_character_id` is present. | Rewritten whenever an encounter is saved. |
+| `combatants.name` for linked party combatants | Snapshot | Preserves the name recorded for that encounter. | Rewritten whenever an encounter is explicitly saved. |
+| `combatants.stat_profile_id` for linked party combatants | Combat snapshot | Stores the encounter's scalar and resistance state. Campaign edits copy level, HP, max HP, Defense, DR/immunity, and defeated state only into the effective active encounter; closed encounters remain historical. | Rewritten on explicit encounter save; selectively synchronized for the active campaign's latest activated encounter. |
 
 ## Consistency Rules
 

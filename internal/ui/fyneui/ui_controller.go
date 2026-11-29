@@ -18,6 +18,30 @@ type uiController struct {
 
 	encounterOrder *encounterOrderView
 	refresh        func()
+
+	// assistant is the assistant (MCP) connection; nil when not wired.
+	assistant      appsvc.AssistantConnection
+	assistantBtn   *widget.Button
+	assistantPanel *assistantPanel
+	// encounterListReload reloads the open encounter list; nil when closed.
+	encounterListReload func()
+
+	// updates is the self-update port; nil shows updates as unavailable.
+	updates   appsvc.Updater
+	updateBtn *widget.Button
+	// updatePanel is the open Updates dialog; nil when closed.
+	updatePanel *updatePanel
+	// offeredAttemptID is the attempt whose offer has opened by itself.
+	offeredAttemptID string
+	// restartPromptedAttemptID is the attempt whose restart prompt has
+	// opened by itself.
+	restartPromptedAttemptID string
+	// failureNoticeAttemptID is the attempt whose failure notice has opened.
+	failureNoticeAttemptID string
+	// windowStarted is set once the main window has started.
+	windowStarted bool
+	// outcomeNoticeShown is set once the failed previous update is reported.
+	outcomeNoticeShown bool
 }
 
 func newUIController(ctx context.Context, window fyne.Window, svc *appsvc.Service, state *uiState) *uiController {
@@ -48,12 +72,17 @@ func (c *uiController) newEncounterOrderView(selectedLabel *widget.Label) *encou
 }
 
 func (c *uiController) mainScreenActions() mainScreenActions {
-	return mainScreenActions{
+	actions := mainScreenActions{
 		showCampaignList:    c.showCampaignListDialog,
 		showCreateCampaign:  c.showCreateCampaignDialog,
 		showEncounterList:   c.showEncounterListDialog,
 		showCreateEncounter: c.showCreateEncounterDialog,
+		showUpdates:         c.showUpdatesDialog,
 	}
+	if c.assistant != nil {
+		actions.showAssistant = c.showAssistantDialog
+	}
+	return actions
 }
 
 func (c *uiController) mainScreenControls() mainScreenControls {
@@ -90,7 +119,7 @@ func (c *uiController) advanceTurn() error {
 }
 
 func (c *uiController) addPartyAP() error {
-	_, err := c.svc.AddPartyAP(c.ctx, 1)
+	_, _, err := c.svc.AddPartyAP(c.ctx, 1)
 	return err
 }
 
@@ -128,7 +157,7 @@ func (c *uiController) showCreateEncounterDialog() {
 }
 
 func (c *uiController) showEncounterListDialog() {
-	showEncounterListDialogWindow(c.ctx, c.window, c.svc, c.refresh, c.handleErr)
+	showEncounterListDialogWindow(c.ctx, c.window, c.svc, c.refresh, c.handleErr, c.trackEncounterList)
 }
 
 func (c *uiController) showApplyDamageDialogForIndex(targetIndex int) {

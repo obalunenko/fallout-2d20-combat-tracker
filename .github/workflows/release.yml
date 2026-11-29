@@ -25,14 +25,14 @@ jobs:
             goos: windows
             goarch: amd64
             ext: ".exe"
-          - runner: macos-14
+          - runner: macos-latest
             goos: darwin
             goarch: universal
             ext: ""
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -41,11 +41,20 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
+          cache-dependency-path: |
+            go.sum
+            tools/*/go.sum
 
       - name: Download dependencies
         run: |
           go mod download
           go -C tools/goreleaser mod download
+
+      - name: Install GoReleaser
+        shell: bash
+        run: |
+          mkdir -p tools/bin
+          go -C tools/goreleaser build -o ../bin/ github.com/goreleaser/goreleaser/v2
 
       - name: Install Linux GUI build dependencies (Fyne/GLFW)
         if: matrix.goos == 'linux'
@@ -54,7 +63,9 @@ jobs:
           sudo apt-get install -y \
             pkg-config \
             libgl1-mesa-dev \
-            xorg-dev
+            xorg-dev \
+            libwayland-dev \
+            libxkbcommon-dev
 
       - name: Setup MSYS2 toolchain
         id: msys2
@@ -66,6 +77,33 @@ jobs:
           install: >-
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-pkgconf
+
+      # gcc.exe runs cc1.exe, as.exe and ld.exe, which load their DLLs from
+      # PATH, not from gcc's directory. Without UCRT64 on PATH they miss them
+      # or load the runner image's own MinGW DLLs and exit silently.
+      - name: Add MSYS2 UCRT64 toolchain to PATH
+        if: matrix.goos == 'windows'
+        shell: bash
+        env:
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
+        run: printf '%s\\ucrt64\\bin\n' "${MSYS2_LOCATION}" >> "${GITHUB_PATH}"
+
+      # Only tag builds are official: they embed the distribution marker and
+      # the repository they update from (R3, FR-031). A fork's tag builds
+      # update from the fork. Branch and manual builds stay unofficial.
+      - name: Mark tag builds official
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          UPDATE_REPOSITORY: ${{ github.repository }}
+        run: |
+          # GORELEASER_CURRENT_TAG pins the embedded version to the pushed
+          # tag, even when another tag points at the same commit (FR-031).
+          {
+            echo "FALLOUT_TRACKER_DISTRIBUTION=github-release"
+            echo "FALLOUT_TRACKER_UPDATE_REPOSITORY=${UPDATE_REPOSITORY}"
+            echo "GORELEASER_CURRENT_TAG=${GITHUB_REF_NAME}"
+          } >> "${GITHUB_ENV}"
 
       - name: Build with GoReleaser (single target)
         if: matrix.goos != 'darwin'
@@ -83,13 +121,15 @@ jobs:
             export CC="${MSYS2_LOCATION//\\//}/ucrt64/bin/gcc.exe"
             test -x "${CC}"
             "${CC}" --version
+            echo 'int main(void) { return 0; }' | "${CC}" -x c - -o "${RUNNER_TEMP}/cc-smoke.exe"
           fi
 
-          go tool -modfile=tools/goreleaser/go.tool.mod goreleaser build \
-            --clean \
-            --single-target \
-            --id fallout-tracker \
-            --output "${OUT_FILE}"
+          flags=(--clean --single-target --id fallout-tracker --output "${OUT_FILE}")
+          if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
+            flags+=(--snapshot)
+          fi
+
+          tools/bin/goreleaser build "${flags[@]}"
 
       - name: Build universal macOS binary
         if: matrix.goos == 'darwin'
@@ -102,33 +142,130 @@ jobs:
             flags+=(--snapshot)
           fi
 
-          go tool -modfile=tools/goreleaser/go.tool.mod goreleaser release \
+          tools/bin/goreleaser release \
             --config .goreleaser.darwin.yaml \
             "${flags[@]}"
           cp dist/fallout-tracker_darwin_all/fallout-tracker dist/fallout-tracker-darwin-universal
 
       - name: Upload workflow artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-${{ matrix.goos }}-${{ matrix.goarch }}
           path: dist/fallout-tracker-*
           if-no-files-found: error
 
+  # The release stays a draft, which installed copies never see, until the
+  # release compatibility check accepts it (FR-032, release contract §5). A
+  # failed run leaves the draft for the maintainer to delete by hand.
   publish:
     name: Publish release assets
     runs-on: ubuntu-latest
     needs: build
     if: startsWith(github.ref, 'refs/tags/')
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The assets of a published release are never replaced or edited, and a
+      # draft upload must not hide a published release again.
+      - name: Refuse to change a published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          published=$(gh api --paginate "repos/${GH_REPO}/releases?per_page=100" |
+            jq -s --arg tag "${TAG}" '[.[][] | select(.tag_name == $tag and (.draft | not))] | length')
+          if [[ "${published}" != 0 ]]; then
+            echo "::error::Release ${TAG} is already published; its assets are never replaced or edited."
+            exit 1
+          fi
+
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: release-*
           path: release-assets
           merge-multiple: true
 
-      - name: Attach binaries to GitHub release
-        uses: softprops/action-gh-release@v2
+      - name: Upload binaries to a draft release
+        uses: softprops/action-gh-release@v3
         with:
+          draft: true
           generate_release_notes: true
+          overwrite_files: false
           files: release-assets/*
+
+      # The tags endpoint does not return drafts, so the draft comes from the
+      # release listing. The copy is marked published, so the check evaluates
+      # the release as installed copies will see it. While a release is a
+      # draft, GitHub puts a placeholder "untagged-..." in place of the tag in
+      # its download URLs, so the copy carries the tag there instead; the rest
+      # of each URL stays as GitHub reports it.
+      - name: Fetch the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${GH_REPO}/releases?per_page=100" |
+            jq -s --arg tag "${TAG}" '[.[][] | select(.tag_name == $tag)]' > "${RUNNER_TEMP}/releases.json"
+          count=$(jq length "${RUNNER_TEMP}/releases.json")
+          if [[ "${count}" != 1 ]]; then
+            echo "::error::Expected one release for ${TAG}, found ${count}."
+            exit 1
+          fi
+          jq --arg tag "${TAG}" '.[0]
+            | .draft = false
+            | .assets |= map(.browser_download_url |= sub("/releases/download/untagged-[^/]+/"; "/releases/download/\($tag)/"))' \
+            "${RUNNER_TEMP}/releases.json" > "${RUNNER_TEMP}/release.json"
+
+      # The Linux binary links libGL and libX11 dynamically, and workflow
+      # artifacts do not keep the executable bit.
+      - name: Install the Fyne runtime libraries and mark the binaries executable
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgl1 libx11-6
+          chmod +x release-assets/fallout-tracker-*
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      # Every asset must carry this tag's version and the official-build
+      # marker; without them an update would roll back or stop updating
+      # (FR-012, FR-031). GoReleaser stamps the version without its "v".
+      - name: Check the version stamped into each binary
+        run: |
+          status=0
+          for f in release-assets/fallout-tracker-*; do
+            flags=" $(go version -m "$f" | sed -n 's/^[[:space:]]*build[[:space:]]*-ldflags=//p' | tr -d '"') "
+            for want in "-X main.version=${TAG#v}" "-X main.distribution=github-release"; do
+              case "$flags" in
+                *" ${want} "*) ;;
+                *) echo "::error file=$f::missing ${want}"; status=1 ;;
+              esac
+            done
+          done
+          exit "$status"
+
+      - name: Run the release compatibility check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          make release-compat-check \
+            VERIFY_BIN=release-assets/fallout-tracker-linux-amd64 \
+            RELEASE_JSON="${RUNNER_TEMP}/release.json" \
+            ASSETS_DIR=release-assets \
+            UPDATE_REPOSITORY=${{ github.repository }}
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "${TAG}" --draft=false

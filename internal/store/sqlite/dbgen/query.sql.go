@@ -37,6 +37,15 @@ func (q *Queries) ActivateEncounterByCampaign(ctx context.Context, arg ActivateE
 	return result.RowsAffected()
 }
 
+const clearAssistantActivity = `-- name: ClearAssistantActivity :exec
+DELETE FROM assistant_activity
+`
+
+func (q *Queries) ClearAssistantActivity(ctx context.Context) error {
+	_, err := q.db.ExecContext(ctx, clearAssistantActivity)
+	return err
+}
+
 const deactivateActiveCharactersByPlayerID = `-- name: DeactivateActiveCharactersByPlayerID :exec
 UPDATE player_characters
 SET active = 0,
@@ -141,6 +150,25 @@ func (q *Queries) GetActivePlayerCharacterByPlayerID(ctx context.Context, player
 	return i, err
 }
 
+const getAssistantConnectionSettings = `-- name: GetAssistantConnectionSettings :one
+SELECT enabled, port, access_secret
+FROM assistant_connection_settings
+WHERE id = 1
+`
+
+type GetAssistantConnectionSettingsRow struct {
+	Enabled      int64
+	Port         int64
+	AccessSecret string
+}
+
+func (q *Queries) GetAssistantConnectionSettings(ctx context.Context) (GetAssistantConnectionSettingsRow, error) {
+	row := q.db.QueryRowContext(ctx, getAssistantConnectionSettings)
+	var i GetAssistantConnectionSettingsRow
+	err := row.Scan(&i.Enabled, &i.Port, &i.AccessSecret)
+	return i, err
+}
+
 const getCampaignByID = `-- name: GetCampaignByID :one
 SELECT id, name, start_date, party_ap, gm_threat, updated_at
 FROM campaigns
@@ -168,6 +196,23 @@ func (q *Queries) GetCampaignByID(ctx context.Context, campaignID string) (GetCa
 		&i.UpdatedAt,
 	)
 	return i, err
+}
+
+const getEffectiveActiveEncounterIDByCampaignID = `-- name: GetEffectiveActiveEncounterIDByCampaignID :one
+SELECT e.id
+FROM encounters e
+JOIN app_state s ON s.id = 1 AND s.active_campaign_id = e.campaign_id
+WHERE e.campaign_id = ?1
+  AND e.deleted_at IS NULL
+ORDER BY e.updated_at DESC, e.id DESC
+LIMIT 1
+`
+
+func (q *Queries) GetEffectiveActiveEncounterIDByCampaignID(ctx context.Context, campaignID string) (string, error) {
+	row := q.db.QueryRowContext(ctx, getEffectiveActiveEncounterIDByCampaignID, campaignID)
+	var id string
+	err := row.Scan(&id)
+	return id, err
 }
 
 const getEncounterByIDByCampaignID = `-- name: GetEncounterByIDByCampaignID :one
@@ -256,6 +301,62 @@ func (q *Queries) GetMonsterTemplateIDByName(ctx context.Context, name string) (
 	return id, err
 }
 
+const getUpdateSettings = `-- name: GetUpdateSettings :one
+SELECT auto_check
+FROM update_settings
+WHERE id = 1
+`
+
+func (q *Queries) GetUpdateSettings(ctx context.Context) (int64, error) {
+	row := q.db.QueryRowContext(ctx, getUpdateSettings)
+	var auto_check int64
+	err := row.Scan(&auto_check)
+	return auto_check, err
+}
+
+const insertAssistantActivity = `-- name: InsertAssistantActivity :exec
+INSERT INTO assistant_activity (
+  id, occurred_at, operation, entity_kind, entity_id, entity_label, outcome, detail, created_at, updated_at
+)
+VALUES (
+  ?1,
+  CAST(?2 AS TEXT),
+  ?3,
+  ?4,
+  ?5,
+  ?6,
+  ?7,
+  ?8,
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now'),
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+)
+`
+
+type InsertAssistantActivityParams struct {
+	ID          string
+	OccurredAt  string
+	Operation   string
+	EntityKind  interface{}
+	EntityID    interface{}
+	EntityLabel string
+	Outcome     string
+	Detail      string
+}
+
+func (q *Queries) InsertAssistantActivity(ctx context.Context, arg InsertAssistantActivityParams) error {
+	_, err := q.db.ExecContext(ctx, insertAssistantActivity,
+		arg.ID,
+		arg.OccurredAt,
+		arg.Operation,
+		arg.EntityKind,
+		arg.EntityID,
+		arg.EntityLabel,
+		arg.Outcome,
+		arg.Detail,
+	)
+	return err
+}
+
 const insertCampaign = `-- name: InsertCampaign :exec
 INSERT INTO campaigns (id, name, start_date, created_at, updated_at)
 VALUES (
@@ -322,12 +423,13 @@ func (q *Queries) InsertCombatant(ctx context.Context, arg InsertCombatantParams
 }
 
 const insertEncounterLog = `-- name: InsertEncounterLog :exec
-INSERT INTO encounter_logs (id, encounter_id, round, message, created_at, updated_at)
+INSERT INTO encounter_logs (id, encounter_id, round, message, source, created_at, updated_at)
 VALUES (
   ?1,
   ?2,
   ?3,
   ?4,
+  ?5,
   STRFTIME('%Y-%m-%d %H:%M:%f', 'now'),
   STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
 )
@@ -338,6 +440,7 @@ type InsertEncounterLogParams struct {
 	EncounterID string
 	Round       int64
 	Message     string
+	Source      string
 }
 
 func (q *Queries) InsertEncounterLog(ctx context.Context, arg InsertEncounterLogParams) error {
@@ -346,6 +449,7 @@ func (q *Queries) InsertEncounterLog(ctx context.Context, arg InsertEncounterLog
 		arg.EncounterID,
 		arg.Round,
 		arg.Message,
+		arg.Source,
 	)
 	return err
 }
@@ -374,7 +478,7 @@ func (q *Queries) InsertPlayer(ctx context.Context, arg InsertPlayerParams) erro
 
 const insertPlayerCharacter = `-- name: InsertPlayerCharacter :exec
 INSERT INTO player_characters (
-  id, player_id, stat_profile_id, name, active, availability_status, created_at, updated_at
+  id, player_id, stat_profile_id, name, notes, active, availability_status, created_at, updated_at
 )
 VALUES (
   ?1,
@@ -383,6 +487,7 @@ VALUES (
   ?4,
   ?5,
   ?6,
+  ?7,
   STRFTIME('%Y-%m-%d %H:%M:%f', 'now'),
   STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
 )
@@ -393,6 +498,7 @@ type InsertPlayerCharacterParams struct {
 	PlayerID           string
 	StatProfileID      string
 	Name               string
+	Notes              string
 	Active             int64
 	AvailabilityStatus string
 }
@@ -403,6 +509,7 @@ func (q *Queries) InsertPlayerCharacter(ctx context.Context, arg InsertPlayerCha
 		arg.PlayerID,
 		arg.StatProfileID,
 		arg.Name,
+		arg.Notes,
 		arg.Active,
 		arg.AvailabilityStatus,
 	)
@@ -414,6 +521,7 @@ SELECT
   pc.id,
   p.name AS player_name,
   pc.name AS character_name,
+  pc.notes,
   sp.level,
   sp.initiative,
   sp.hp,
@@ -432,6 +540,7 @@ type ListActivePartyCharactersByCampaignIDRow struct {
 	ID                 string
 	PlayerName         string
 	CharacterName      string
+	Notes              string
 	Level              int64
 	Initiative         int64
 	Hp                 int64
@@ -454,6 +563,7 @@ func (q *Queries) ListActivePartyCharactersByCampaignID(ctx context.Context, cam
 			&i.ID,
 			&i.PlayerName,
 			&i.CharacterName,
+			&i.Notes,
 			&i.Level,
 			&i.Initiative,
 			&i.Hp,
@@ -565,6 +675,99 @@ func (q *Queries) ListActivePlayerCharacterResistanceGlobalByCampaignID(ctx cont
 			&i.DamageType,
 			&i.Resistance,
 			&i.Immune,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listActivePlayerCharacterSpecialValuesByCampaignID = `-- name: ListActivePlayerCharacterSpecialValuesByCampaignID :many
+SELECT
+  pc.id AS player_character_id,
+  sa.code AS special_attribute,
+  pcsa.value
+FROM player_characters pc
+JOIN players p ON p.id = pc.player_id
+JOIN player_character_special_attributes pcsa ON pcsa.player_character_id = pc.id
+JOIN special_attributes sa ON sa.id = pcsa.special_attribute_id
+WHERE p.campaign_id = ?1
+  AND pc.active = 1
+ORDER BY pc.id ASC, sa.id ASC
+`
+
+type ListActivePlayerCharacterSpecialValuesByCampaignIDRow struct {
+	PlayerCharacterID string
+	SpecialAttribute  string
+	Value             int64
+}
+
+func (q *Queries) ListActivePlayerCharacterSpecialValuesByCampaignID(ctx context.Context, campaignID string) ([]ListActivePlayerCharacterSpecialValuesByCampaignIDRow, error) {
+	rows, err := q.db.QueryContext(ctx, listActivePlayerCharacterSpecialValuesByCampaignID, campaignID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListActivePlayerCharacterSpecialValuesByCampaignIDRow
+	for rows.Next() {
+		var i ListActivePlayerCharacterSpecialValuesByCampaignIDRow
+		if err := rows.Scan(&i.PlayerCharacterID, &i.SpecialAttribute, &i.Value); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAssistantActivity = `-- name: ListAssistantActivity :many
+SELECT id, occurred_at, operation, entity_kind, entity_id, entity_label, outcome, detail
+FROM assistant_activity
+ORDER BY occurred_at DESC, rowid DESC
+LIMIT ?1
+`
+
+type ListAssistantActivityRow struct {
+	ID          string
+	OccurredAt  time.Time
+	Operation   string
+	EntityKind  interface{}
+	EntityID    interface{}
+	EntityLabel string
+	Outcome     string
+	Detail      string
+}
+
+func (q *Queries) ListAssistantActivity(ctx context.Context, limit int64) ([]ListAssistantActivityRow, error) {
+	rows, err := q.db.QueryContext(ctx, listAssistantActivity, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAssistantActivityRow
+	for rows.Next() {
+		var i ListAssistantActivityRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.OccurredAt,
+			&i.Operation,
+			&i.EntityKind,
+			&i.EntityID,
+			&i.EntityLabel,
+			&i.Outcome,
+			&i.Detail,
 		); err != nil {
 			return nil, err
 		}
@@ -786,27 +989,20 @@ const listCombatantsByEncounterID = `-- name: ListCombatantsByEncounterID :many
 SELECT
   c.id,
   c.player_character_id,
-  CAST(CASE WHEN c.side = 'party' AND pcp.id IS NOT NULL THEN pc.name ELSE c.name END AS TEXT) AS name,
+  c.name,
   c.side,
-  CAST(CASE WHEN c.side = 'party' AND pcp.id IS NOT NULL THEN pcsp.level ELSE csp.level END AS INTEGER) AS level,
-  CAST(CASE WHEN c.side = 'party' AND pcp.id IS NOT NULL THEN 0 ELSE csp.xp END AS INTEGER) AS xp,
-  CAST(CASE WHEN c.side = 'party' AND pcp.id IS NOT NULL THEN pcsp.initiative ELSE csp.initiative END AS INTEGER) AS initiative,
-  CAST(CASE WHEN c.side = 'party' AND pcp.id IS NOT NULL THEN pcsp.hp ELSE csp.hp END AS INTEGER) AS hp,
-  CAST(CASE WHEN c.side = 'party' AND pcp.id IS NOT NULL THEN pcsp.max_hp ELSE csp.max_hp END AS INTEGER) AS max_hp,
-  CAST(CASE WHEN c.side = 'party' AND pcp.id IS NOT NULL THEN pcsp.defense ELSE csp.defense END AS INTEGER) AS defense,
-  CAST(CASE WHEN c.side = 'party' AND pcp.id IS NOT NULL THEN pcsp.torso_only ELSE csp.torso_only END AS INTEGER) AS torso_only,
+  csp.level,
+  csp.xp,
+  csp.initiative,
+  csp.hp,
+  csp.max_hp,
+  csp.defense,
+  csp.torso_only,
   CAST(CASE WHEN c.position = e.turn_index THEN 1 ELSE 0 END AS INTEGER) AS active,
-  CAST(CASE
-    WHEN c.side = 'party' AND pcp.id IS NOT NULL THEN CASE WHEN pcsp.hp <= 0 THEN 1 ELSE 0 END
-    ELSE c.defeated
-  END AS INTEGER) AS defeated
+  c.defeated
 FROM combatants c
 JOIN stat_profiles csp ON csp.id = c.stat_profile_id
 JOIN encounters e ON e.id = c.encounter_id
-LEFT JOIN player_characters pc ON pc.id = c.player_character_id
-LEFT JOIN players pcp ON pcp.id = pc.player_id
-  AND pcp.campaign_id = e.campaign_id
-LEFT JOIN stat_profiles pcsp ON pcsp.id = pc.stat_profile_id
 WHERE c.encounter_id = ?1
 ORDER BY c.position ASC
 `
@@ -924,7 +1120,7 @@ func (q *Queries) ListEncounterIDsByCampaignID(ctx context.Context, campaignID s
 }
 
 const listEncounterLogsByEncounterID = `-- name: ListEncounterLogsByEncounterID :many
-SELECT round, message, created_at
+SELECT round, message, source, created_at
 FROM encounter_logs
 WHERE encounter_id = ?1
 ORDER BY created_at DESC, rowid DESC
@@ -933,6 +1129,7 @@ ORDER BY created_at DESC, rowid DESC
 type ListEncounterLogsByEncounterIDRow struct {
 	Round     int64
 	Message   string
+	Source    string
 	CreatedAt time.Time
 }
 
@@ -945,7 +1142,12 @@ func (q *Queries) ListEncounterLogsByEncounterID(ctx context.Context, encounterI
 	var items []ListEncounterLogsByEncounterIDRow
 	for rows.Next() {
 		var i ListEncounterLogsByEncounterIDRow
-		if err := rows.Scan(&i.Round, &i.Message, &i.CreatedAt); err != nil {
+		if err := rows.Scan(
+			&i.Round,
+			&i.Message,
+			&i.Source,
+			&i.CreatedAt,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -1036,6 +1238,43 @@ func (q *Queries) ListInactiveCurrentPlayerCharacterIDsByCampaignID(ctx context.
 			return nil, err
 		}
 		items = append(items, id)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listLinkedCombatantsByEncounterID = `-- name: ListLinkedCombatantsByEncounterID :many
+SELECT id, CAST(player_character_id AS TEXT) AS player_character_id
+FROM combatants
+WHERE encounter_id = ?1
+  AND side = 'party'
+  AND player_character_id IS NOT NULL
+ORDER BY position ASC
+`
+
+type ListLinkedCombatantsByEncounterIDRow struct {
+	ID                string
+	PlayerCharacterID string
+}
+
+func (q *Queries) ListLinkedCombatantsByEncounterID(ctx context.Context, encounterID string) ([]ListLinkedCombatantsByEncounterIDRow, error) {
+	rows, err := q.db.QueryContext(ctx, listLinkedCombatantsByEncounterID, encounterID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListLinkedCombatantsByEncounterIDRow
+	for rows.Next() {
+		var i ListLinkedCombatantsByEncounterIDRow
+		if err := rows.Scan(&i.ID, &i.PlayerCharacterID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
 	}
 	if err := rows.Close(); err != nil {
 		return nil, err
@@ -1358,6 +1597,50 @@ func (q *Queries) ListPlayerIDsAndNamesByCampaignID(ctx context.Context, campaig
 	return items, nil
 }
 
+const listSpecialAttributes = `-- name: ListSpecialAttributes :many
+SELECT id, code
+FROM special_attributes
+ORDER BY id ASC
+`
+
+func (q *Queries) ListSpecialAttributes(ctx context.Context) ([]SpecialAttribute, error) {
+	rows, err := q.db.QueryContext(ctx, listSpecialAttributes)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []SpecialAttribute
+	for rows.Next() {
+		var i SpecialAttribute
+		if err := rows.Scan(&i.ID, &i.Code); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const pruneAssistantActivity = `-- name: PruneAssistantActivity :exec
+DELETE FROM assistant_activity
+WHERE id NOT IN (
+  SELECT id
+  FROM assistant_activity
+  ORDER BY occurred_at DESC, rowid DESC
+  LIMIT 1000
+)
+`
+
+func (q *Queries) PruneAssistantActivity(ctx context.Context) error {
+	_, err := q.db.ExecContext(ctx, pruneAssistantActivity)
+	return err
+}
+
 const setActiveCampaign = `-- name: SetActiveCampaign :execrows
 UPDATE app_state
 SET active_campaign_id = ?1
@@ -1411,20 +1694,46 @@ func (q *Queries) TouchCampaign(ctx context.Context, campaignID string) error {
 const updateActivePlayerCharacterByID = `-- name: UpdateActivePlayerCharacterByID :exec
 UPDATE player_characters
 SET name = ?1,
+    notes = ?2,
     active = 1,
-    availability_status = ?2,
+    availability_status = ?3,
     updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
-WHERE id = ?3
+WHERE id = ?4
 `
 
 type UpdateActivePlayerCharacterByIDParams struct {
 	Name               string
+	Notes              string
 	AvailabilityStatus string
 	CharacterID        string
 }
 
 func (q *Queries) UpdateActivePlayerCharacterByID(ctx context.Context, arg UpdateActivePlayerCharacterByIDParams) error {
-	_, err := q.db.ExecContext(ctx, updateActivePlayerCharacterByID, arg.Name, arg.AvailabilityStatus, arg.CharacterID)
+	_, err := q.db.ExecContext(ctx, updateActivePlayerCharacterByID,
+		arg.Name,
+		arg.Notes,
+		arg.AvailabilityStatus,
+		arg.CharacterID,
+	)
+	return err
+}
+
+const updateActivePlayerCharacterNameByID = `-- name: UpdateActivePlayerCharacterNameByID :exec
+UPDATE player_characters
+SET name = ?1,
+    availability_status = 'active',
+    updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+WHERE id = ?2
+  AND active = 1
+`
+
+type UpdateActivePlayerCharacterNameByIDParams struct {
+	Name        string
+	CharacterID string
+}
+
+func (q *Queries) UpdateActivePlayerCharacterNameByID(ctx context.Context, arg UpdateActivePlayerCharacterNameByIDParams) error {
+	_, err := q.db.ExecContext(ctx, updateActivePlayerCharacterNameByID, arg.Name, arg.CharacterID)
 	return err
 }
 
@@ -1470,6 +1779,84 @@ func (q *Queries) UpdateCampaignResourcesByID(ctx context.Context, arg UpdateCam
 		return 0, err
 	}
 	return result.RowsAffected()
+}
+
+const updateCombatantDefeatedByID = `-- name: UpdateCombatantDefeatedByID :exec
+UPDATE combatants
+SET defeated = ?1,
+    updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+WHERE id = ?2
+`
+
+type UpdateCombatantDefeatedByIDParams struct {
+	Defeated    int64
+	CombatantID string
+}
+
+func (q *Queries) UpdateCombatantDefeatedByID(ctx context.Context, arg UpdateCombatantDefeatedByIDParams) error {
+	_, err := q.db.ExecContext(ctx, updateCombatantDefeatedByID, arg.Defeated, arg.CombatantID)
+	return err
+}
+
+const updateLinkedCombatantSnapshotStatsByID = `-- name: UpdateLinkedCombatantSnapshotStatsByID :exec
+UPDATE stat_profiles
+SET level = ?1,
+    hp = ?2,
+    max_hp = ?3,
+    defense = ?4,
+    updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+WHERE stat_profiles.id = (
+  SELECT c.stat_profile_id
+  FROM combatants c
+  WHERE c.id = ?5
+)
+`
+
+type UpdateLinkedCombatantSnapshotStatsByIDParams struct {
+	Level       int64
+	Hp          int64
+	MaxHp       int64
+	Defense     int64
+	CombatantID string
+}
+
+func (q *Queries) UpdateLinkedCombatantSnapshotStatsByID(ctx context.Context, arg UpdateLinkedCombatantSnapshotStatsByIDParams) error {
+	_, err := q.db.ExecContext(ctx, updateLinkedCombatantSnapshotStatsByID,
+		arg.Level,
+		arg.Hp,
+		arg.MaxHp,
+		arg.Defense,
+		arg.CombatantID,
+	)
+	return err
+}
+
+const upsertAssistantConnectionSettings = `-- name: UpsertAssistantConnectionSettings :exec
+INSERT INTO assistant_connection_settings (id, enabled, port, access_secret, created_at, updated_at)
+VALUES (
+  1,
+  ?1,
+  ?2,
+  ?3,
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now'),
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+)
+ON CONFLICT(id) DO UPDATE SET
+  enabled = excluded.enabled,
+  port = excluded.port,
+  access_secret = excluded.access_secret,
+  updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+`
+
+type UpsertAssistantConnectionSettingsParams struct {
+	Enabled      int64
+	Port         int64
+	AccessSecret string
+}
+
+func (q *Queries) UpsertAssistantConnectionSettings(ctx context.Context, arg UpsertAssistantConnectionSettingsParams) error {
+	_, err := q.db.ExecContext(ctx, upsertAssistantConnectionSettings, arg.Enabled, arg.Port, arg.AccessSecret)
+	return err
 }
 
 const upsertEncounter = `-- name: UpsertEncounter :exec
@@ -1542,6 +1929,33 @@ type UpsertMonsterTemplateParams struct {
 
 func (q *Queries) UpsertMonsterTemplate(ctx context.Context, arg UpsertMonsterTemplateParams) error {
 	_, err := q.db.ExecContext(ctx, upsertMonsterTemplate, arg.ID, arg.StatProfileID, arg.Name)
+	return err
+}
+
+const upsertPlayerCharacterSpecialValue = `-- name: UpsertPlayerCharacterSpecialValue :exec
+INSERT INTO player_character_special_attributes (
+  player_character_id, special_attribute_id, value, created_at, updated_at
+)
+VALUES (
+  ?1,
+  ?2,
+  ?3,
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now'),
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+)
+ON CONFLICT (player_character_id, special_attribute_id) DO UPDATE SET
+  value = excluded.value,
+  updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+`
+
+type UpsertPlayerCharacterSpecialValueParams struct {
+	PlayerCharacterID  string
+	SpecialAttributeID int64
+	Value              int64
+}
+
+func (q *Queries) UpsertPlayerCharacterSpecialValue(ctx context.Context, arg UpsertPlayerCharacterSpecialValueParams) error {
+	_, err := q.db.ExecContext(ctx, upsertPlayerCharacterSpecialValue, arg.PlayerCharacterID, arg.SpecialAttributeID, arg.Value)
 	return err
 }
 
@@ -1673,5 +2087,23 @@ func (q *Queries) UpsertStatProfileResistanceGlobal(ctx context.Context, arg Ups
 		arg.Resistance,
 		arg.Immune,
 	)
+	return err
+}
+
+const upsertUpdateSettings = `-- name: UpsertUpdateSettings :exec
+INSERT INTO update_settings (id, auto_check, created_at, updated_at)
+VALUES (
+  1,
+  ?1,
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now'),
+  STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+)
+ON CONFLICT(id) DO UPDATE SET
+  auto_check = excluded.auto_check,
+  updated_at = STRFTIME('%Y-%m-%d %H:%M:%f', 'now')
+`
+
+func (q *Queries) UpsertUpdateSettings(ctx context.Context, autoCheck int64) error {
+	_, err := q.db.ExecContext(ctx, upsertUpdateSettings, autoCheck)
 	return err
 }

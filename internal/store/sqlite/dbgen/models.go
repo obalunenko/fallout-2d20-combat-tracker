@@ -14,6 +14,28 @@ type AppState struct {
 	UpdatedAt        time.Time
 }
 
+type AssistantActivity struct {
+	ID          string
+	OccurredAt  time.Time
+	Operation   string
+	EntityKind  interface{}
+	EntityID    interface{}
+	EntityLabel string
+	Outcome     string
+	Detail      string
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+}
+
+type AssistantConnectionSetting struct {
+	ID           int64
+	Enabled      int64
+	Port         int64
+	AccessSecret string
+	CreatedAt    time.Time
+	UpdatedAt    time.Time
+}
+
 type BodyLocation struct {
 	ID   int64
 	Code string
@@ -86,6 +108,7 @@ type EncounterLog struct {
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
 	DeletedAt   interface{}
+	Source      string
 }
 
 type MonsterTemplate struct {
@@ -134,6 +157,7 @@ type PlayerCharacter struct {
 	CreatedAt          time.Time
 	UpdatedAt          time.Time
 	DeletedAt          interface{}
+	Notes              string
 }
 
 type PlayerCharacterResistanceByLocation struct {
@@ -152,6 +176,19 @@ type PlayerCharacterResistanceGlobal struct {
 	Immune            int64
 	CreatedAt         time.Time
 	UpdatedAt         time.Time
+}
+
+type PlayerCharacterSpecialAttribute struct {
+	PlayerCharacterID  string
+	SpecialAttributeID int64
+	Value              int64
+	CreatedAt          time.Time
+	UpdatedAt          time.Time
+}
+
+type SpecialAttribute struct {
+	ID   int64
+	Code string
 }
 
 type StatProfile struct {
@@ -176,4 +213,11 @@ type StatProfileResistanceByLocation struct {
 	Immune         int64
 	CreatedAt      time.Time
 	UpdatedAt      time.Time
+}
+
+type UpdateSetting struct {
+	ID        int64
+	AutoCheck int64
+	CreatedAt time.Time
+	UpdatedAt time.Time
 }
