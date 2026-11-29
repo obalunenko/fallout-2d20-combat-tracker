@@ -118,7 +118,7 @@ require (
 	github.com/k1LoW/go-github-client/v67 v67.0.21 // indirect
 	github.com/k1LoW/tbls v1.94.5 // indirect
 	github.com/klauspost/asmfmt v1.3.2 // indirect
-	github.com/klauspost/compress v1.18.3 // indirect
+	github.com/klauspost/compress v1.18.7 // indirect
 	github.com/klauspost/cpuid/v2 v2.2.11 // indirect
 	github.com/labstack/gommon v0.4.2 // indirect
 	github.com/lib/pq v1.12.1 // indirect
