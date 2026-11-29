@@ -3,6 +3,7 @@ package selfupdate
 import (
 	"bytes"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"slices"
@@ -194,6 +195,26 @@ func TestApplyAndRelaunchChildFinishesAttempt(t *testing.T) {
 	assert.False(t, exists(t, e.exe+oldSuffix), "the child deletes the previous version")
 	assert.False(t, exists(t, e.journalPath), "the child clears the record")
 	assert.Equal(t, readFile(t, fixtures.healthy), readFile(t, e.exe))
+}
+
+// TestStartRetriesTextFileBusy checks that a launch outlasts a short
+// "text file busy": another process keeps the new version open for writing
+// until it calls exec (go.dev/issue/22315). Only Linux refuses such an exec.
+func TestStartRetriesTextFileBusy(t *testing.T) {
+	t.Parallel()
+	if runtime.GOOS != "linux" {
+		t.Skip("only Linux reports text file busy")
+	}
+	exe := filepath.Join(t.TempDir(), "fallout-tracker")
+	installFile(t, fixtures.crash, exe)
+	writer, err := os.OpenFile(exe, os.O_WRONLY, 0)
+	require.NoError(t, err)
+	time.AfterFunc(50*time.Millisecond, func() { _ = writer.Close() })
+
+	cmd, err := start(func() *exec.Cmd { return exec.Command(exe) })
+
+	require.NoError(t, err)
+	_ = cmd.Wait()
 }
 
 func TestApplyAndRelaunchLateHealthMark(t *testing.T) {

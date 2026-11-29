@@ -1390,10 +1390,10 @@
       "command": "go test ./...",
       "source": "derived",
       "exitCode": 0,
-      "durationSeconds": 6.3,
+      "durationSeconds": 13.6,
       "result": "ld: warning: ignoring duplicate libraries: '-lobjc' · # github.com/obalunenko/fallout/cmd/fallout-tracker.test · ld: warning: ignoring duplicate libraries: '-lobjc'",
-      "commit": "544dec1",
-      "tree": "4f88d7c51a93f931fcae3c51f6da87e61c9bffb6"
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
     },
     {
       "what": "race detector on app and selfupdate",
@@ -1514,18 +1514,18 @@
       "exitCode": 0,
       "durationSeconds": 0.3,
       "result": "no output",
-      "commit": "544dec1",
-      "tree": "4f88d7c51a93f931fcae3c51f6da87e61c9bffb6"
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
     },
     {
       "what": "lint",
       "command": "make lint",
       "source": "derived",
       "exitCode": 0,
-      "durationSeconds": 2.0,
+      "durationSeconds": 2.3,
       "result": "GOBIN=/Users/olegbalunenko/Code/Go/github.com/obalunenko/fallout/tools/bin go -C ./tools/golangci-lint install github.com/golangci/golangci-lint/v2/cmd/golangci-lint · ./tools/bin/golangci-lint run ./... · 0 issues.",
-      "commit": "544dec1",
-      "tree": "4f88d7c51a93f931fcae3c51f6da87e61c9bffb6"
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
     },
     {
       "what": "goreleaser configs",
@@ -1542,10 +1542,10 @@
       "command": "env GOOS=windows CGO_ENABLED=0 go vet ./internal/selfupdate/...",
       "source": "derived",
       "exitCode": 0,
-      "durationSeconds": 0.2,
+      "durationSeconds": 0.1,
       "result": "no output",
-      "commit": "544dec1",
-      "tree": "0e6f2949c4f137ca94a71039fae2d4217aeb1291"
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
     },
     {
       "what": "workflows lint (pre-existing SC2054 on the macOS build step ignored)",
@@ -1562,10 +1562,10 @@
       "command": "go test -race ./internal/app/... ./internal/selfupdate/...",
       "source": "derived",
       "exitCode": 0,
-      "durationSeconds": 7.3,
-      "result": "ok  \tgithub.com/obalunenko/fallout/internal/app\t(cached) · ok  \tgithub.com/obalunenko/fallout/internal/selfupdate\t6.609s",
-      "commit": "544dec1",
-      "tree": "012949b39f996b5dd5b8d381039a3aa01b319376"
+      "durationSeconds": 7.7,
+      "result": "ok  \tgithub.com/obalunenko/fallout/internal/app\t(cached) · ok  \tgithub.com/obalunenko/fallout/internal/selfupdate\t6.628s",
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
     },
     {
       "what": "race: UI and cmd",
@@ -1590,10 +1590,10 @@
       "command": "env GOOS=windows CGO_ENABLED=0 ./tools/bin/golangci-lint run ./internal/selfupdate/...",
       "source": "derived",
       "exitCode": 0,
-      "durationSeconds": 0.7,
+      "durationSeconds": 0.6,
       "result": "0 issues.",
-      "commit": "544dec1",
-      "tree": "0e6f2949c4f137ca94a71039fae2d4217aeb1291"
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
     },
     {
       "what": "selfupdate tests compile for Windows",
@@ -1602,8 +1602,18 @@
       "exitCode": 0,
       "durationSeconds": 0.6,
       "result": "no output",
-      "commit": "544dec1",
-      "tree": "0e6f2949c4f137ca94a71039fae2d4217aeb1291"
+      "commit": "6688cc1",
+      "tree": "27c17c789879cbb956520c7d3314282c8b4ff271"
+    },
+    {
+      "what": "selfupdate tests on Linux (text file busy retry)",
+      "command": "docker run --rm -v \"$PWD\":/src -w /src -e GOTOOLCHAIN=auto golang:1.27 go test -count=1 ./internal/selfupdate/",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 24.9,
+      "result": "go: downloading golang.org/x/mod v0.43.0 · go: downloading golang.org/x/sync v0.25.0 · go: downloading go.yaml.in/yaml/v3 v3.0.6",
+      "commit": "6688cc1",
+      "tree": "404356f9a5a47e343d9ce432aa02619275764b4d"
     }
   ],
   "decisions": [

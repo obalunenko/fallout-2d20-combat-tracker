@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/obalunenko/fallout/internal/app"
@@ -465,12 +466,15 @@ func (c *child) stop(wait time.Duration) {
 // The child outlives this process when the update succeeds, so only the
 // reaping goroutine waits for it.
 func (a *applier) startTrial() (*child, error) {
-	cmd := a.command()
-	cmd.Env = append(cmd.Env,
-		trialAttemptEnv+"="+a.staged.AttemptID,
-		trialStateEnv+"="+a.opts.Journal.path,
-	)
-	if err := cmd.Start(); err != nil {
+	cmd, err := start(func() *exec.Cmd {
+		cmd := a.command()
+		cmd.Env = append(cmd.Env,
+			trialAttemptEnv+"="+a.staged.AttemptID,
+			trialStateEnv+"="+a.opts.Journal.path,
+		)
+		return cmd
+	})
+	if err != nil {
 		return nil, err
 	}
 	c := &child{proc: cmd.Process, exited: make(chan struct{})}
@@ -484,12 +488,27 @@ func (a *applier) startTrial() (*child, error) {
 // relaunch starts the executable normally, without trial variables, and
 // lets it run on its own.
 func (a *applier) relaunch() {
-	cmd := a.command()
-	if err := cmd.Start(); err != nil {
+	cmd, err := start(a.command)
+	if err != nil {
 		a.opts.Logf("update relaunch failed: attempt=%s err=%v", a.staged.AttemptID, err)
 		return
 	}
 	_ = cmd.Process.Release()
+}
+
+// start starts the command that newCmd builds. On "text file busy" it
+// builds and starts it again, up to three tries in all: on Linux, a process
+// forked while <exe> was still open for writing keeps that descriptor until
+// it calls exec, which takes milliseconds (go.dev/issue/22315).
+func start(newCmd func() *exec.Cmd) (*exec.Cmd, error) {
+	for try := 0; ; try++ {
+		cmd := newCmd()
+		err := cmd.Start()
+		if err == nil || !errors.Is(err, syscall.ETXTBSY) || try == 2 {
+			return cmd, err
+		}
+		time.Sleep(100 * time.Millisecond << try)
+	}
 }
 
 // command returns a detached launch of <exe> with the arguments, working
